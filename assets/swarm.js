@@ -20,14 +20,52 @@
   // ---------------------------------------------------------------- constants
 
   const NAMES = [
-    "Ada", "Linus", "Grace", "Alan", "Margaret", "Ken", "Barbara", "Dennis",
-    "Radia", "Guido", "Frances", "Bjarne", "Hedy", "Tim", "Katherine", "Edsger",
-    "Joan", "Donald", "Sophie", "Niklaus", "Anita", "Brian", "Mary", "Rob",
-    "Ida", "Yukihiro", "Shafi", "Leslie", "Jean", "Vint", "Lynn", "Bram",
+    "Ada",
+    "Linus",
+    "Grace",
+    "Alan",
+    "Margaret",
+    "Ken",
+    "Barbara",
+    "Dennis",
+    "Radia",
+    "Guido",
+    "Frances",
+    "Bjarne",
+    "Hedy",
+    "Tim",
+    "Katherine",
+    "Edsger",
+    "Joan",
+    "Donald",
+    "Sophie",
+    "Niklaus",
+    "Anita",
+    "Brian",
+    "Mary",
+    "Rob",
+    "Ida",
+    "Yukihiro",
+    "Shafi",
+    "Leslie",
+    "Jean",
+    "Vint",
+    "Lynn",
+    "Bram",
   ];
   const COLORS = [
-    "#F24E1E", "#A259FF", "#1ABCFE", "#0ACF83", "#FF7262", "#FFC700",
-    "#9747FF", "#E8467C", "#14AE5C", "#0D99FF", "#FF8A00", "#00B5CE",
+    "#F24E1E",
+    "#A259FF",
+    "#1ABCFE",
+    "#0ACF83",
+    "#FF7262",
+    "#FFC700",
+    "#9747FF",
+    "#E8467C",
+    "#14AE5C",
+    "#0D99FF",
+    "#FF8A00",
+    "#00B5CE",
   ];
   const BLUE = "#0D99FF";
   const RED = "#F24822";
@@ -42,7 +80,8 @@
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeInOut = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const bump = (it) => {
     it.v++;
@@ -54,7 +93,10 @@
   function alphaOf(c) {
     if (!c || c === "transparent") return 0;
     const slash = c.match(/\/\s*([\d.]+%?)\s*\)/);
-    if (slash) return slash[1].endsWith("%") ? parseFloat(slash[1]) / 100 : parseFloat(slash[1]);
+    if (slash)
+      return slash[1].endsWith("%")
+        ? parseFloat(slash[1]) / 100
+        : parseFloat(slash[1]);
     const m = c.match(/^rgba\(([^)]+)\)/);
     if (m) {
       const p = m[1].split(",");
@@ -146,66 +188,259 @@
   // ------------------------------------------------------------------ capture
 
   const SKIP = new Set([
-    "script", "style", "noscript", "template", "head", "meta", "link", "title",
-    "base", "datalist", "area", "map", "source", "track", "param", "swarm-rebuild",
+    "script",
+    "style",
+    "noscript",
+    "template",
+    "head",
+    "meta",
+    "link",
+    "title",
+    "base",
+    "datalist",
+    "area",
+    "map",
+    "source",
+    "track",
+    "param",
+    "swarm-rebuild",
   ]);
-  const DROP_IN_CLONE = new Set(["script", "style", "noscript", "template", "iframe", "object", "embed", "link", "meta"]);
-  const REPLACED = new Set(["img", "svg", "video", "canvas", "iframe", "embed", "object", "picture"]);
+  const DROP_IN_CLONE = new Set([
+    "script",
+    "style",
+    "noscript",
+    "template",
+    "iframe",
+    "object",
+    "embed",
+    "link",
+    "meta",
+  ]);
+  const REPLACED = new Set([
+    "img",
+    "svg",
+    "video",
+    "canvas",
+    "iframe",
+    "embed",
+    "object",
+    "picture",
+  ]);
   const FORMS = new Set(["input", "textarea", "select"]);
-  const ATOMIC = new Set(["img", "svg", "video", "canvas", "input", "select", "textarea", "iframe", "picture", "button"]);
+  const ATOMIC = new Set([
+    "img",
+    "svg",
+    "video",
+    "canvas",
+    "input",
+    "select",
+    "textarea",
+    "iframe",
+    "picture",
+    "button",
+  ]);
 
   const TEXT_PROPS = [
-    "color", "font-family", "font-size", "font-weight", "font-style", "font-variant",
-    "font-stretch", "font-feature-settings", "font-variation-settings", "font-kerning",
-    "font-optical-sizing", "line-height", "letter-spacing", "word-spacing",
-    "text-transform", "text-align", "text-indent", "text-decoration-line",
-    "text-decoration-color", "text-decoration-style", "text-decoration-thickness",
-    "text-underline-offset", "text-shadow", "white-space", "white-space-collapse",
-    "text-wrap-mode", "text-wrap-style", "direction", "overflow-wrap", "word-break",
-    "hyphens", "tab-size", "-webkit-text-fill-color", "-webkit-text-stroke-width",
-    "-webkit-text-stroke-color", "text-rendering", "-webkit-font-smoothing",
-    "list-style-type", "list-style-position", "list-style-image", "writing-mode",
+    "color",
+    "font-family",
+    "font-size",
+    "font-weight",
+    "font-style",
+    "font-variant",
+    "font-stretch",
+    "font-feature-settings",
+    "font-variation-settings",
+    "font-kerning",
+    "font-optical-sizing",
+    "line-height",
+    "letter-spacing",
+    "word-spacing",
+    "text-transform",
+    "text-align",
+    "text-indent",
+    "text-decoration-line",
+    "text-decoration-color",
+    "text-decoration-style",
+    "text-decoration-thickness",
+    "text-underline-offset",
+    "text-shadow",
+    "white-space",
+    "white-space-collapse",
+    "text-wrap-mode",
+    "text-wrap-style",
+    "direction",
+    "overflow-wrap",
+    "word-break",
+    "hyphens",
+    "tab-size",
+    "-webkit-text-fill-color",
+    "-webkit-text-stroke-width",
+    "-webkit-text-stroke-color",
+    "text-rendering",
+    "-webkit-font-smoothing",
+    "list-style-type",
+    "list-style-position",
+    "list-style-image",
+    "writing-mode",
   ];
   const BOX_PROPS = [
-    "display", "box-sizing", "width", "height", "min-width", "min-height", "max-width",
-    "max-height", "padding-top", "padding-right", "padding-bottom", "padding-left",
-    "margin-top", "margin-right", "margin-bottom", "margin-left", "border-top-width",
-    "border-right-width", "border-bottom-width", "border-left-width", "border-top-style",
-    "border-right-style", "border-bottom-style", "border-left-style", "border-top-color",
-    "border-right-color", "border-bottom-color", "border-left-color",
-    "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius",
-    "border-bottom-left-radius", "background-color", "background-image",
-    "background-size", "background-position", "background-repeat", "background-clip",
-    "-webkit-background-clip", "box-shadow", "opacity", "vertical-align", "position",
-    "top", "right", "bottom", "left", "flex-direction", "flex-wrap", "align-items",
-    "justify-content", "gap", "flex-grow", "flex-shrink", "flex-basis", "align-self",
-    "object-fit", "object-position", "overflow-x", "overflow-y", "text-overflow",
-    "-webkit-line-clamp", "-webkit-box-orient", "visibility", "transform", "filter",
-    "float", "fill", "stroke", "clip-path", "mix-blend-mode",
-    "-webkit-mask-image", "-webkit-mask-size", "-webkit-mask-position", "-webkit-mask-repeat",
+    "display",
+    "box-sizing",
+    "width",
+    "height",
+    "min-width",
+    "min-height",
+    "max-width",
+    "max-height",
+    "padding-top",
+    "padding-right",
+    "padding-bottom",
+    "padding-left",
+    "margin-top",
+    "margin-right",
+    "margin-bottom",
+    "margin-left",
+    "border-top-width",
+    "border-right-width",
+    "border-bottom-width",
+    "border-left-width",
+    "border-top-style",
+    "border-right-style",
+    "border-bottom-style",
+    "border-left-style",
+    "border-top-color",
+    "border-right-color",
+    "border-bottom-color",
+    "border-left-color",
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
+    "background-color",
+    "background-image",
+    "background-size",
+    "background-position",
+    "background-repeat",
+    "background-clip",
+    "-webkit-background-clip",
+    "box-shadow",
+    "opacity",
+    "vertical-align",
+    "position",
+    "top",
+    "right",
+    "bottom",
+    "left",
+    "flex-direction",
+    "flex-wrap",
+    "align-items",
+    "justify-content",
+    "gap",
+    "flex-grow",
+    "flex-shrink",
+    "flex-basis",
+    "align-self",
+    "object-fit",
+    "object-position",
+    "overflow-x",
+    "overflow-y",
+    "text-overflow",
+    "-webkit-line-clamp",
+    "-webkit-box-orient",
+    "visibility",
+    "transform",
+    "filter",
+    "float",
+    "fill",
+    "stroke",
+    "clip-path",
+    "mix-blend-mode",
+    "-webkit-mask-image",
+    "-webkit-mask-size",
+    "-webkit-mask-position",
+    "-webkit-mask-repeat",
   ];
   const ELEM_PROPS = [...TEXT_PROPS, ...BOX_PROPS];
   const SVG_PROPS = [
-    "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin",
-    "stroke-dasharray", "stroke-dashoffset", "stroke-miterlimit", "fill-opacity",
-    "stroke-opacity", "fill-rule", "clip-rule", "opacity", "color", "stop-color",
-    "stop-opacity", "display", "visibility", "font-family", "font-size", "font-weight",
-    "text-anchor", "dominant-baseline", "letter-spacing", "mix-blend-mode", "filter",
+    "fill",
+    "stroke",
+    "stroke-width",
+    "stroke-linecap",
+    "stroke-linejoin",
+    "stroke-dasharray",
+    "stroke-dashoffset",
+    "stroke-miterlimit",
+    "fill-opacity",
+    "stroke-opacity",
+    "fill-rule",
+    "clip-rule",
+    "opacity",
+    "color",
+    "stop-color",
+    "stop-opacity",
+    "display",
+    "visibility",
+    "font-family",
+    "font-size",
+    "font-weight",
+    "text-anchor",
+    "dominant-baseline",
+    "letter-spacing",
+    "mix-blend-mode",
+    "filter",
   ];
   const SVG_OUTER_PROPS = [
-    "margin-top", "margin-right", "margin-bottom", "margin-left", "vertical-align", "display",
-    "position", "top", "right", "bottom", "left", "transform", "transform-origin",
-    "flex-shrink", "flex-grow", "align-self", "order", "overflow",
+    "margin-top",
+    "margin-right",
+    "margin-bottom",
+    "margin-left",
+    "vertical-align",
+    "display",
+    "position",
+    "top",
+    "right",
+    "bottom",
+    "left",
+    "transform",
+    "transform-origin",
+    "flex-shrink",
+    "flex-grow",
+    "align-self",
+    "order",
+    "overflow",
   ];
   const RECT_PROPS = [
-    "background-color", "background-image", "background-size", "background-position",
-    "background-repeat", "background-origin", "background-clip", "border-top-width",
-    "border-right-width", "border-bottom-width", "border-left-width", "border-top-style",
-    "border-right-style", "border-bottom-style", "border-left-style", "border-top-color",
-    "border-right-color", "border-bottom-color", "border-left-color",
-    "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius",
-    "border-bottom-left-radius", "box-shadow", "backdrop-filter", "filter", "clip-path",
-    "-webkit-mask-image", "-webkit-mask-size", "-webkit-mask-position", "-webkit-mask-repeat",
+    "background-color",
+    "background-image",
+    "background-size",
+    "background-position",
+    "background-repeat",
+    "background-origin",
+    "background-clip",
+    "border-top-width",
+    "border-right-width",
+    "border-bottom-width",
+    "border-left-width",
+    "border-top-style",
+    "border-right-style",
+    "border-bottom-style",
+    "border-left-style",
+    "border-top-color",
+    "border-right-color",
+    "border-bottom-color",
+    "border-left-color",
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
+    "box-shadow",
+    "backdrop-filter",
+    "filter",
+    "clip-path",
+    "-webkit-mask-image",
+    "-webkit-mask-size",
+    "-webkit-mask-position",
+    "-webkit-mask-repeat",
   ];
 
   function styleString(cs, props) {
@@ -236,7 +471,8 @@
   function pseudoClone(src, which) {
     const ps = getComputedStyle(src, which);
     const c = ps.content;
-    if (!c || c === "none" || c === "normal" || ps.display === "none") return null;
+    if (!c || c === "none" || c === "normal" || ps.display === "none")
+      return null;
     const sp = document.createElement("span");
     const str = c.match(/^"((?:[^"\\]|\\.)*)"/);
     if (str) sp.textContent = str[1].replace(/\\(.)/g, "$1");
@@ -274,14 +510,28 @@
     const isSvg = src instanceof SVGElement;
     let st = styleString(cs, isSvg ? SVG_PROPS : ELEM_PROPS);
     if (isSvg && tag === "svg" && !src.ownerSVGElement) {
-      dst.setAttribute("width", src.clientWidth || src.getBoundingClientRect().width);
-      dst.setAttribute("height", src.clientHeight || src.getBoundingClientRect().height);
+      dst.setAttribute(
+        "width",
+        src.clientWidth || src.getBoundingClientRect().width,
+      );
+      dst.setAttribute(
+        "height",
+        src.clientHeight || src.getBoundingClientRect().height,
+      );
       st += styleString(cs, SVG_OUTER_PROPS);
     }
     dst.setAttribute("style", st);
     for (const a of [...dst.attributes]) {
       const n = a.name;
-      if (n.startsWith("on") || n === "contenteditable" || n === "tabindex" || n === "autofocus" || n === "srcset" || n === "sizes" || n === "loading")
+      if (
+        n.startsWith("on") ||
+        n === "contenteditable" ||
+        n === "tabindex" ||
+        n === "autofocus" ||
+        n === "srcset" ||
+        n === "sizes" ||
+        n === "loading"
+      )
         dst.removeAttribute(n);
     }
     if (tag === "img") {
@@ -300,9 +550,16 @@
       const vurl = tag === "video" ? videoUrl(src) : null;
       if (vurl) {
         rep = document.createElement("video");
-        for (const [k, v] of [["src", vurl], ["muted", ""], ["playsinline", ""], ["preload", "auto"]]) rep.setAttribute(k, v);
+        for (const [k, v] of [
+          ["src", vurl],
+          ["muted", ""],
+          ["playsinline", ""],
+          ["preload", "auto"],
+        ])
+          rep.setAttribute(k, v);
         if (!src.paused || src.autoplay) rep.setAttribute("autoplay", "");
-        if (src.loop || src.autoplay || !src.paused) rep.setAttribute("loop", "");
+        if (src.loop || src.autoplay || !src.paused)
+          rep.setAttribute("loop", "");
         if (src.poster) rep.setAttribute("poster", src.poster);
       } else if (tag === "video" || tag === "canvas") {
         let url = tag === "video" ? src.poster : canvasPixels(src);
@@ -317,14 +574,16 @@
       if (dst.parentNode) dst.replaceWith(rep);
       dst = rep;
     }
-    if (!isSvg && !REPLACED.has(tag) && !FORMS.has(tag) && tag !== "img") addPseudos(src, dst);
+    if (!isSvg && !REPLACED.has(tag) && !FORMS.has(tag) && tag !== "img")
+      addPseudos(src, dst);
     return dst;
   }
 
   // Clones are made in a document without a custom-element registry so the
   // site's component code never runs on them.
   let inertDoc = null;
-  const inert = () => inertDoc || (inertDoc = document.implementation.createHTMLDocument(""));
+  const inert = () =>
+    inertDoc || (inertDoc = document.implementation.createHTMLDocument(""));
 
   function cloneStyled(src) {
     const dst = inert().importNode(src, true);
@@ -343,8 +602,14 @@
 
   function imgSrc(img) {
     let s = img.currentSrc || img.src || "";
-    const lazy = img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || img.getAttribute("data-original");
-    if (lazy && (!s || s.startsWith("data:") || !img.complete || !img.naturalWidth)) {
+    const lazy =
+      img.getAttribute("data-src") ||
+      img.getAttribute("data-lazy-src") ||
+      img.getAttribute("data-original");
+    if (
+      lazy &&
+      (!s || s.startsWith("data:") || !img.complete || !img.naturalWidth)
+    ) {
       try {
         s = new URL(lazy, location.href).href;
       } catch (_) {}
@@ -363,14 +628,18 @@
       const isSym = ref.localName === "symbol";
       const g = document.createElementNS(SVGNS, isSym ? "svg" : "g");
       if (isSym) {
-        for (const at of ["viewBox", "preserveAspectRatio"]) if (ref.getAttribute(at)) g.setAttribute(at, ref.getAttribute(at));
+        for (const at of ["viewBox", "preserveAspectRatio"])
+          if (ref.getAttribute(at)) g.setAttribute(at, ref.getAttribute(at));
         g.setAttribute("width", u.getAttribute("width") || "100%");
         g.setAttribute("height", u.getAttribute("height") || "100%");
         g.setAttribute("x", u.getAttribute("x") || 0);
         g.setAttribute("y", u.getAttribute("y") || 0);
         g.setAttribute("overflow", "visible");
       } else if (u.getAttribute("x") || u.getAttribute("y")) {
-        g.setAttribute("transform", `translate(${u.getAttribute("x") || 0} ${u.getAttribute("y") || 0})`);
+        g.setAttribute(
+          "transform",
+          `translate(${u.getAttribute("x") || 0} ${u.getAttribute("y") || 0})`,
+        );
       }
       const us = u.getAttribute("style");
       if (us) g.setAttribute("style", us);
@@ -385,7 +654,9 @@
     }
     const html = dst.outerHTML;
     const ids = new Set();
-    html.replace(/url\(\s*["']?#([^"')\s]+)["']?\s*\)/g, (_, id) => ids.add(id));
+    html.replace(/url\(\s*["']?#([^"')\s]+)["']?\s*\)/g, (_, id) =>
+      ids.add(id),
+    );
     if (!ids.size) return;
     let defs = null;
     for (const id of ids) {
@@ -405,7 +676,12 @@
   function cropShot(shot, r) {
     if (!shot || !shot.valid) return null;
     if (r.height > innerHeight * 3 || r.width > innerWidth * 2) return null;
-    const vis = intersect(ltrb(r), { l: 0, t: 0, r: innerWidth, b: innerHeight });
+    const vis = intersect(ltrb(r), {
+      l: 0,
+      t: 0,
+      r: innerWidth,
+      b: innerHeight,
+    });
     if (!vis) return null;
     const k = shot.scale;
     const c = document.createElement("canvas");
@@ -413,8 +689,22 @@
     c.height = Math.max(1, Math.round(r.height * k));
     const w = (vis.r - vis.l) * k;
     const h = (vis.b - vis.t) * k;
-    c.getContext("2d").drawImage(shot.img, vis.l * k, vis.t * k, w, h, (vis.l - r.left) * k, (vis.t - r.top) * k, w, h);
-    const full = vis.l <= r.left + 1 && vis.t <= r.top + 1 && vis.r >= r.right - 1 && vis.b >= r.bottom - 1;
+    c.getContext("2d").drawImage(
+      shot.img,
+      vis.l * k,
+      vis.t * k,
+      w,
+      h,
+      (vis.l - r.left) * k,
+      (vis.t - r.top) * k,
+      w,
+      h,
+    );
+    const full =
+      vis.l <= r.left + 1 &&
+      vis.t <= r.top + 1 &&
+      vis.r >= r.right - 1 &&
+      vis.b >= r.bottom - 1;
     try {
       return c.toDataURL(full ? "image/jpeg" : "image/webp", 0.9);
     } catch (_) {
@@ -425,8 +715,13 @@
   // A URL another <video> can play: the chosen source, a <source>, or a lazy-load data-src.
   // (blob:/MediaSource streams are tied to the original element and can't be reused.)
   function videoUrl(el) {
-    const cands = [el.currentSrc, el.getAttribute("src"), el.getAttribute("data-src")];
-    for (const s of el.querySelectorAll("source")) cands.push(s.getAttribute("src"), s.getAttribute("data-src"));
+    const cands = [
+      el.currentSrc,
+      el.getAttribute("src"),
+      el.getAttribute("data-src"),
+    ];
+    for (const s of el.querySelectorAll("source"))
+      cands.push(s.getAttribute("src"), s.getAttribute("data-src"));
     for (const c of cands) {
       if (!c || /^(blob|mediasource):/i.test(c)) continue;
       try {
@@ -456,7 +751,12 @@
     if (st.backgroundImage && st.backgroundImage !== "none") return true;
     if (st.boxShadow && st.boxShadow !== "none") return true;
     for (const s of ["Top", "Right", "Bottom", "Left"]) {
-      if (parseFloat(st["border" + s + "Width"]) > 0 && st["border" + s + "Style"] !== "none" && alphaOf(st["border" + s + "Color"]) > 0.02) return true;
+      if (
+        parseFloat(st["border" + s + "Width"]) > 0 &&
+        st["border" + s + "Style"] !== "none" &&
+        alphaOf(st["border" + s + "Color"]) > 0.02
+      )
+        return true;
     }
     return false;
   }
@@ -477,10 +777,21 @@
       position: cs.backgroundPosition,
       repeat: cs.backgroundRepeat,
     });
-    if (alphaOf(hs.backgroundColor) > 0.01 || hs.backgroundImage !== "none") return { ...pick(hs), from: h };
-    if (bs && (alphaOf(bs.backgroundColor) > 0.01 || bs.backgroundImage !== "none")) return { ...pick(bs), from: b };
-    const dark = /dark/.test(hs.colorScheme) && matchMedia("(prefers-color-scheme: dark)").matches;
-    return { color: dark ? "rgb(18, 18, 18)" : "rgb(255, 255, 255)", image: "none", from: null };
+    if (alphaOf(hs.backgroundColor) > 0.01 || hs.backgroundImage !== "none")
+      return { ...pick(hs), from: h };
+    if (
+      bs &&
+      (alphaOf(bs.backgroundColor) > 0.01 || bs.backgroundImage !== "none")
+    )
+      return { ...pick(bs), from: b };
+    const dark =
+      /dark/.test(hs.colorScheme) &&
+      matchMedia("(prefers-color-scheme: dark)").matches;
+    return {
+      color: dark ? "rgb(18, 18, 18)" : "rgb(255, 255, 255)",
+      image: "none",
+      from: null,
+    };
   }
 
   /**
@@ -519,15 +830,31 @@
         ? { x: r.left - ox + sx, y: r.top - oy + sy, w: r.width, h: r.height }
         : { x: r.left, y: r.top, w: r.width, h: r.height };
     const convClip = (c, layer) =>
-      layer === "world" ? { l: c.l - ox + sx, t: c.t - oy + sy, r: c.r - ox + sx, b: c.b - oy + sy } : { ...c };
+      layer === "world"
+        ? {
+            l: c.l - ox + sx,
+            t: c.t - oy + sy,
+            r: c.r - ox + sx,
+            b: c.b - oy + sy,
+          }
+        : { ...c };
     const clipFor = (r, clip, layer) => {
-      if (r.left >= clip.l - 0.5 && r.top >= clip.t - 0.5 && r.right <= clip.r + 0.5 && r.bottom <= clip.b + 0.5) return null;
+      if (
+        r.left >= clip.l - 0.5 &&
+        r.top >= clip.t - 0.5 &&
+        r.right <= clip.r + 0.5 &&
+        r.bottom <= clip.b + 0.5
+      )
+        return null;
       return convClip(clip, layer);
     };
     const inDoc = (b, layer) =>
       layer === "world"
         ? b.x + b.w > 0 && b.x < docW && b.y + b.h > 0 && b.y < docH
-        : b.x + b.w > 0 && b.x < innerWidth && b.y + b.h > 0 && b.y < innerHeight;
+        : b.x + b.w > 0 &&
+          b.x < innerWidth &&
+          b.y + b.h > 0 &&
+          b.y < innerHeight;
 
     function add(it) {
       it.id = items.length;
@@ -569,28 +896,63 @@
 
     function rootStyle(cs, isRun) {
       let s = styleString(cs, TEXT_PROPS);
-      if (isRun) return s + "display:block;padding:0;margin:0;box-sizing:border-box;width:100%;height:100%;position:relative;";
+      if (isRun)
+        return (
+          s +
+          "display:block;padding:0;margin:0;box-sizing:border-box;width:100%;height:100%;position:relative;"
+        );
       const pad = (side) =>
-        (parseFloat(cs.getPropertyValue(`padding-${side}`)) || 0) + (parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0);
+        (parseFloat(cs.getPropertyValue(`padding-${side}`)) || 0) +
+        (parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0);
       let d = cs.display;
       if (/flex/.test(d)) {
         d = "flex";
-        s += styleString(cs, ["flex-direction", "flex-wrap", "align-items", "justify-content", "align-content", "row-gap", "column-gap"]);
+        s += styleString(cs, [
+          "flex-direction",
+          "flex-wrap",
+          "align-items",
+          "justify-content",
+          "align-content",
+          "row-gap",
+          "column-gap",
+        ]);
       } else if (/grid/.test(d)) {
         d = "grid";
         s += styleString(cs, [
-          "grid-template-columns", "grid-template-rows", "grid-auto-flow", "grid-auto-columns",
-          "grid-auto-rows", "align-items", "justify-items", "justify-content", "align-content",
-          "row-gap", "column-gap",
+          "grid-template-columns",
+          "grid-template-rows",
+          "grid-auto-flow",
+          "grid-auto-columns",
+          "grid-auto-rows",
+          "align-items",
+          "justify-items",
+          "justify-content",
+          "align-content",
+          "row-gap",
+          "column-gap",
         ]);
       } else if (d === "list-item" || d === "-webkit-box") {
         // keep
       } else d = "block";
       s += `display:${d};padding:${pad("top")}px ${pad("right")}px ${pad("bottom")}px ${pad("left")}px;`;
-      if (cs.overflowX !== "visible" || cs.overflowY !== "visible" || cs.textOverflow === "ellipsis" || (cs.webkitLineClamp && cs.webkitLineClamp !== "none")) {
-        s += styleString(cs, ["overflow-x", "overflow-y", "text-overflow", "-webkit-line-clamp", "-webkit-box-orient"]);
+      if (
+        cs.overflowX !== "visible" ||
+        cs.overflowY !== "visible" ||
+        cs.textOverflow === "ellipsis" ||
+        (cs.webkitLineClamp && cs.webkitLineClamp !== "none")
+      ) {
+        s += styleString(cs, [
+          "overflow-x",
+          "overflow-y",
+          "text-overflow",
+          "-webkit-line-clamp",
+          "-webkit-box-orient",
+        ]);
       }
-      return s + "margin:0;box-sizing:border-box;width:100%;height:100%;position:relative;";
+      return (
+        s +
+        "margin:0;box-sizing:border-box;width:100%;height:100%;position:relative;"
+      );
     }
 
     function textItem(base, root, tb, cs, layer, extra) {
@@ -621,7 +983,8 @@
       rg.selectNodeContents(el);
       const tr = rg.getBoundingClientRect();
       // table cells center their content vertically; reproduce the offset
-      if (cs.display === "table-cell" && tr.height) root.style.paddingTop = Math.max(0, tr.top - r.top) + "px";
+      if (cs.display === "table-cell" && tr.height)
+        root.style.paddingTop = Math.max(0, tr.top - r.top) + "px";
       // floats outside the leaf (figures, infoboxes) shape its line boxes: add invisible shims
       if (/^(block|list-item)$/.test(root.style.display)) {
         const n = (p) => parseFloat(cs.getPropertyValue(p)) || 0;
@@ -629,22 +992,41 @@
         const ct = r.top + n("border-top-width") + n("padding-top");
         const cr = r.right - n("border-right-width") - n("padding-right");
         for (const f of floats) {
-          if (f.b <= r.top + 1 || f.t >= r.bottom - 1 || f.r <= r.left + 1 || f.l >= r.right - 1) continue;
+          if (
+            f.b <= r.top + 1 ||
+            f.t >= r.bottom - 1 ||
+            f.r <= r.left + 1 ||
+            f.l >= r.right - 1
+          )
+            continue;
           if (f.el.contains(el)) continue;
           const shim = document.createElement("div");
           const top = Math.max(0, f.t - ct);
           const w = f.side === "left" ? f.r - cl : cr - f.l;
           if (w <= 0) continue;
-          shim.setAttribute("style", `float:${f.side};clear:${f.side};width:${w}px;height:${Math.max(0, f.b - Math.max(f.t, ct))}px;margin-top:${top}px;`);
+          shim.setAttribute(
+            "style",
+            `float:${f.side};clear:${f.side};width:${w}px;height:${Math.max(0, f.b - Math.max(f.t, ct))}px;margin-top:${top}px;`,
+          );
           root.insertBefore(shim, root.firstChild);
         }
       }
       const box = conv(r, ctx.layer);
-      const tb = tr.width > 0 && tr.height > 0 ? conv(tr, ctx.layer) : { ...box };
+      const tb =
+        tr.width > 0 && tr.height > 0 ? conv(tr, ctx.layer) : { ...box };
       tb.x = clamp(tb.x, box.x - 4, box.x + box.w);
       tb.y = clamp(tb.y, box.y - 4, box.y + box.h);
       textItem(
-        { ...box, layer: ctx.layer, key, op: ctx.op, clip: clipFor(r, ctx.clip, ctx.layer), parentBox: ctx.boxItem, blend: cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend || "" },
+        {
+          ...box,
+          layer: ctx.layer,
+          key,
+          op: ctx.op,
+          clip: clipFor(r, ctx.clip, ctx.layer),
+          parentBox: ctx.boxItem,
+          blend:
+            cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend || "",
+        },
         root,
         tb,
         cs,
@@ -671,7 +1053,15 @@
       if (!inDoc(box, ctx.layer)) return;
       box.w += 1;
       textItem(
-        { ...box, layer: ctx.layer, key: ctx.key(), op: ctx.op, clip: clipFor(r, ctx.clip, ctx.layer), parentBox: ctx.boxItem, blend: ctx.blend || "" },
+        {
+          ...box,
+          layer: ctx.layer,
+          key: ctx.key(),
+          op: ctx.op,
+          clip: clipFor(r, ctx.clip, ctx.layer),
+          parentBox: ctx.boxItem,
+          blend: ctx.blend || "",
+        },
         root,
         { ...box },
         cs,
@@ -710,25 +1100,44 @@
       const tag = el.localName;
       const bgc = cs.backgroundColor;
       const bgi = cs.backgroundImage;
-      const bgVisible = (alphaOf(bgc) > 0.01 && !sameColor(bgc, pageBg.color)) || bgi !== "none";
+      const bgVisible =
+        (alphaOf(bgc) > 0.01 && !sameColor(bgc, pageBg.color)) ||
+        bgi !== "none";
       if (el === body && pageBg.from === body) return null;
       const sides = ["top", "right", "bottom", "left"].map((s) => {
         const w = parseFloat(cs.getPropertyValue(`border-${s}-width`)) || 0;
         const st = cs.getPropertyValue(`border-${s}-style`);
         const c = cs.getPropertyValue(`border-${s}-color`);
-        return w > 0 && st !== "none" && st !== "hidden" && alphaOf(c) > 0.02 ? { s, w, st, c } : null;
+        return w > 0 && st !== "none" && st !== "hidden" && alphaOf(c) > 0.02
+          ? { s, w, st, c }
+          : null;
       });
       const nb = sides.filter(Boolean).length;
       const shadow = cs.boxShadow && cs.boxShadow !== "none";
       const backdrop = cs.backdropFilter && cs.backdropFilter !== "none";
       const b = conv(r, ctx.layer);
       if (tag === "hr") {
-        const c = sides[0] ? sides[0].c : alphaOf(bgc) > 0.01 ? bgc : "rgb(200,200,200)";
+        const c = sides[0]
+          ? sides[0].c
+          : alphaOf(bgc) > 0.01
+            ? bgc
+            : "rgb(200,200,200)";
         const y = b.y + b.h / 2;
-        lineItem([{ x: b.x, y }, { x: b.x + b.w, y }], c, Math.max(1, Math.min(b.h, 2)), null, ctx, key);
+        lineItem(
+          [
+            { x: b.x, y },
+            { x: b.x + b.w, y },
+          ],
+          c,
+          Math.max(1, Math.min(b.h, 2)),
+          null,
+          ctx,
+          key,
+        );
         return null;
       }
-      const sameAsPage = alphaOf(bgc) > 0.01 && sameColor(bgc, pageBg.color) && bgi === "none";
+      const sameAsPage =
+        alphaOf(bgc) > 0.01 && sameColor(bgc, pageBg.color) && bgi === "none";
       if (!forceRect && !bgVisible && !shadow && !backdrop) {
         if (nb === 0) return null;
         if (nb < 4) {
@@ -736,17 +1145,39 @@
             if (!sd) continue;
             const hw = sd.w / 2;
             let pts;
-            if (sd.s === "top") pts = [{ x: b.x, y: b.y + hw }, { x: b.x + b.w, y: b.y + hw }];
-            else if (sd.s === "bottom") pts = [{ x: b.x, y: b.y + b.h - hw }, { x: b.x + b.w, y: b.y + b.h - hw }];
-            else if (sd.s === "left") pts = [{ x: b.x + hw, y: b.y }, { x: b.x + hw, y: b.y + b.h }];
-            else pts = [{ x: b.x + b.w - hw, y: b.y }, { x: b.x + b.w - hw, y: b.y + b.h }];
-            const dash = sd.st === "dashed" ? `${sd.w * 3} ${sd.w * 2}` : sd.st === "dotted" ? `${sd.w} ${sd.w * 1.5}` : null;
+            if (sd.s === "top")
+              pts = [
+                { x: b.x, y: b.y + hw },
+                { x: b.x + b.w, y: b.y + hw },
+              ];
+            else if (sd.s === "bottom")
+              pts = [
+                { x: b.x, y: b.y + b.h - hw },
+                { x: b.x + b.w, y: b.y + b.h - hw },
+              ];
+            else if (sd.s === "left")
+              pts = [
+                { x: b.x + hw, y: b.y },
+                { x: b.x + hw, y: b.y + b.h },
+              ];
+            else
+              pts = [
+                { x: b.x + b.w - hw, y: b.y },
+                { x: b.x + b.w - hw, y: b.y + b.h },
+              ];
+            const dash =
+              sd.st === "dashed"
+                ? `${sd.w * 3} ${sd.w * 2}`
+                : sd.st === "dotted"
+                  ? `${sd.w} ${sd.w * 1.5}`
+                  : null;
             lineItem(pts, sd.c, sd.w, dash, ctx, key);
           }
           return null;
         }
       }
-      if (sameAsPage && nb === 0 && !shadow && !backdrop && !forceRect) return null;
+      if (sameAsPage && nb === 0 && !shadow && !backdrop && !forceRect)
+        return null;
       const cssText = styleString(cs, RECT_PROPS);
       return add({
         kind: "rect",
@@ -772,7 +1203,14 @@
     function emitPseudoBox(el, cs, r, ctx, which, empty) {
       const ps = getComputedStyle(el, which);
       const c = ps.content;
-      if (!c || c === "none" || c === "normal" || ps.display === "none" || ps.visibility !== "visible") return;
+      if (
+        !c ||
+        c === "none" ||
+        c === "normal" ||
+        ps.display === "none" ||
+        ps.visibility !== "visible"
+      )
+        return;
       const pop = parseFloat(ps.opacity);
       if (!(pop > 0.03)) return;
       const n = (v) => parseFloat(v) || 0;
@@ -780,33 +1218,75 @@
       const h = parseFloat(ps.height);
       if (!(w > 0 && h > 0)) return;
       const pad = {
-        l: r.left + n(cs.borderLeftWidth), t: r.top + n(cs.borderTopWidth),
-        r: r.right - n(cs.borderRightWidth), b: r.bottom - n(cs.borderBottomWidth),
+        l: r.left + n(cs.borderLeftWidth),
+        t: r.top + n(cs.borderTopWidth),
+        r: r.right - n(cs.borderRightWidth),
+        b: r.bottom - n(cs.borderBottomWidth),
       };
       let L;
       let T;
       if (ps.position === "absolute") {
         if (cs.position === "static") return; // containing block is some other ancestor
-        const bw = w + n(ps.paddingLeft) + n(ps.paddingRight) + n(ps.borderLeftWidth) + n(ps.borderRightWidth);
-        const bh = h + n(ps.paddingTop) + n(ps.paddingBottom) + n(ps.borderTopWidth) + n(ps.borderBottomWidth);
-        L = ps.left !== "auto" ? pad.l + n(ps.left) : ps.right !== "auto" ? pad.r - n(ps.right) - bw : pad.l;
-        T = ps.top !== "auto" ? pad.t + n(ps.top) : ps.bottom !== "auto" ? pad.b - n(ps.bottom) - bh : pad.t;
+        const bw =
+          w +
+          n(ps.paddingLeft) +
+          n(ps.paddingRight) +
+          n(ps.borderLeftWidth) +
+          n(ps.borderRightWidth);
+        const bh =
+          h +
+          n(ps.paddingTop) +
+          n(ps.paddingBottom) +
+          n(ps.borderTopWidth) +
+          n(ps.borderBottomWidth);
+        L =
+          ps.left !== "auto"
+            ? pad.l + n(ps.left)
+            : ps.right !== "auto"
+              ? pad.r - n(ps.right) - bw
+              : pad.l;
+        T =
+          ps.top !== "auto"
+            ? pad.t + n(ps.top)
+            : ps.bottom !== "auto"
+              ? pad.b - n(ps.bottom) - bh
+              : pad.t;
         const m = ps.transform.match(/^matrix\(([^)]+)\)$/);
         if (m) {
           const k = m[1].split(",").map(Number);
           L += k[4];
           T += k[5];
         }
-        const fake = { left: L, top: T, right: L + bw, bottom: T + bh, width: bw, height: bh };
+        const fake = {
+          left: L,
+          top: T,
+          right: L + bw,
+          bottom: T + bh,
+          width: bw,
+          height: bh,
+        };
         if (!intersect(ltrb(fake), ctx.clip)) return;
-        emitBox(PSEUDO_EL, ps, fake, { ...ctx, op: ctx.op * pop }, ctx.key(), false);
+        emitBox(
+          PSEUDO_EL,
+          ps,
+          fake,
+          { ...ctx, op: ctx.op * pop },
+          ctx.key(),
+          false,
+        );
       } else {
         const cl = pad.l + n(cs.paddingLeft);
         const ct = pad.t + n(cs.paddingTop);
         const cw = pad.r - n(cs.paddingRight) - cl;
         const ch = pad.b - n(cs.paddingBottom) - ct;
-        const align = (ps.alignSelf !== "auto" ? ps.alignSelf : cs.alignItems) || "";
-        const vAlign = () => (/center/.test(align) ? ct + (ch - h) / 2 : /end/.test(align) ? ct + ch - h : ct);
+        const align =
+          (ps.alignSelf !== "auto" ? ps.alignSelf : cs.alignItems) || "";
+        const vAlign = () =>
+          /center/.test(align)
+            ? ct + (ch - h) / 2
+            : /end/.test(align)
+              ? ct + ch - h
+              : ct;
         if (empty) {
           // the only content of an icon-ish element: centre it in the content box
           L = cl + Math.max(0, (cw - w) / 2);
@@ -814,18 +1294,38 @@
         } else if (/flex/.test(cs.display) && /^row/.test(cs.flexDirection)) {
           // icon before the first / after the last item of a flex row (chevrons, arrows)
           const kidsR = [...el.children]
-            .filter((k) => css(k).display !== "none" && css(k).position !== "absolute" && css(k).position !== "fixed")
+            .filter(
+              (k) =>
+                css(k).display !== "none" &&
+                css(k).position !== "absolute" &&
+                css(k).position !== "fixed",
+            )
             .map((k) => k.getBoundingClientRect())
             .filter((k) => k.width || k.height);
           if (!kidsR.length) return;
           const gap = n(cs.columnGap);
-          if (which === "::after") L = kidsR[kidsR.length - 1].right + gap + n(ps.marginLeft);
+          if (which === "::after")
+            L = kidsR[kidsR.length - 1].right + gap + n(ps.marginLeft);
           else L = kidsR[0].left - gap - n(ps.marginRight) - w;
           T = vAlign();
         } else return;
-        const fake = { left: L, top: T, right: L + w, bottom: T + h, width: w, height: h };
+        const fake = {
+          left: L,
+          top: T,
+          right: L + w,
+          bottom: T + h,
+          width: w,
+          height: h,
+        };
         if (!intersect(ltrb(fake), ctx.clip)) return;
-        emitBox(PSEUDO_EL, ps, fake, { ...ctx, op: ctx.op * pop }, ctx.key(), false);
+        emitBox(
+          PSEUDO_EL,
+          ps,
+          fake,
+          { ...ctx, op: ctx.op * pop },
+          ctx.key(),
+          false,
+        );
       }
     }
 
@@ -853,7 +1353,12 @@
         // the box we draw is the transformed bounding box; keep only a pure rotation/flip
         const mt = cs.transform.match(/^matrix\(([^)]+)\)$/);
         const k = mt ? mt[1].split(",").map(Number) : null;
-        m.style.transform = k && Math.abs(Math.hypot(k[0], k[1]) - 1) < 0.02 && Math.abs(Math.hypot(k[2], k[3]) - 1) < 0.02 ? `matrix(${k[0]},${k[1]},${k[2]},${k[3]},0,0)` : "none";
+        m.style.transform =
+          k &&
+          Math.abs(Math.hypot(k[0], k[1]) - 1) < 0.02 &&
+          Math.abs(Math.hypot(k[2], k[3]) - 1) < 0.02
+            ? `matrix(${k[0]},${k[1]},${k[2]},${k[3]},0,0)`
+            : "none";
         m.style.transformOrigin = "50% 50%";
         const h = m.outerHTML;
         return { el: m, sig: h.length + ":" + h.slice(0, 160) };
@@ -861,11 +1366,19 @@
       const imgOf = (src, extra) => {
         const m = document.createElement("img");
         m.src = src;
-        m.setAttribute("style", (extra || "") + "display:block;width:100%;height:100%;");
+        m.setAttribute(
+          "style",
+          (extra || "") + "display:block;width:100%;height:100%;",
+        );
         m.draggable = false;
         return { el: m, sig: src.slice(0, 120) + src.length };
       };
-      if (tag === "canvas" || tag === "iframe" || tag === "embed" || tag === "object") {
+      if (
+        tag === "canvas" ||
+        tag === "iframe" ||
+        tag === "embed" ||
+        tag === "object"
+      ) {
         const crop = cropShot(shot, r);
         if (crop) return imgOf(crop);
       }
@@ -883,10 +1396,14 @@
           if (el.loop || el.autoplay || !el.paused) v.setAttribute("loop", "");
           if (!el.paused || el.autoplay) v.setAttribute("data-play", "");
           if (el.crossOrigin) v.setAttribute("crossorigin", el.crossOrigin);
-          if (el.currentTime > 0) v.setAttribute("data-t", String(el.currentTime));
+          if (el.currentTime > 0)
+            v.setAttribute("data-t", String(el.currentTime));
           const poster = crop || el.poster;
           if (poster) v.setAttribute("poster", poster);
-          v.setAttribute("style", fit + "display:block;width:100%;height:100%;");
+          v.setAttribute(
+            "style",
+            fit + "display:block;width:100%;height:100%;",
+          );
           return { el: v, sig: url };
         }
         if (crop) return imgOf(crop);
@@ -919,7 +1436,10 @@
       const d = document.createElement("div");
       let host = "";
       try {
-        host = new URL(el.src || el.data || "", location.href).hostname.replace(/^www\./, "");
+        host = new URL(el.src || el.data || "", location.href).hostname.replace(
+          /^www\./,
+          "",
+        );
       } catch (_) {}
       d.setAttribute(
         "style",
@@ -945,7 +1465,20 @@
         ...b,
         blend: cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend || "",
         media: m.el,
-        frame: styleString(cs, ["border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color"]),
+        frame: styleString(cs, [
+          "border-top-width",
+          "border-right-width",
+          "border-bottom-width",
+          "border-left-width",
+          "border-top-style",
+          "border-right-style",
+          "border-bottom-style",
+          "border-left-style",
+          "border-top-color",
+          "border-right-color",
+          "border-bottom-color",
+          "border-left-color",
+        ]),
         radius: cs.borderRadius,
         shadow: cs.boxShadow !== "none" ? cs.boxShadow : "",
         bg: alphaOf(cs.backgroundColor) > 0.01 ? cs.backgroundColor : "",
@@ -966,7 +1499,10 @@
       if (type === "hidden") return;
       const b = conv(r, ctx.layer);
       if (tag === "input" && (type === "checkbox" || type === "radio")) {
-        const accent = cs.accentColor && cs.accentColor !== "auto" ? cs.accentColor : "#0B6CFF";
+        const accent =
+          cs.accentColor && cs.accentColor !== "auto"
+            ? cs.accentColor
+            : "#0B6CFF";
         const s = document.createElementNS(SVGNS, "svg");
         s.setAttribute("viewBox", "0 0 16 16");
         s.setAttribute("width", "100%");
@@ -977,17 +1513,37 @@
             ? `<circle cx="8" cy="8" r="7" fill="#fff" stroke="${on ? accent : "#767676"}" stroke-width="1.2"/>${on ? `<circle cx="8" cy="8" r="4" fill="${accent}"/>` : ""}`
             : `<rect x="1" y="1" width="14" height="14" rx="2.5" fill="${on ? accent : "#fff"}" stroke="${on ? accent : "#767676"}" stroke-width="1.2"/>${on ? '<path d="M4.2 8.3 L7 11 L12 5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' : ""}`;
         add({
-          kind: "image", ...b, media: s, frame: "", radius: "0px", shadow: "", bg: "",
-          draw: null, styled: false, layer: ctx.layer, key, op: ctx.op, clip: null,
-          parentBox: ctx.boxItem, sig: type + on,
+          kind: "image",
+          ...b,
+          media: s,
+          frame: "",
+          radius: "0px",
+          shadow: "",
+          bg: "",
+          draw: null,
+          styled: false,
+          layer: ctx.layer,
+          key,
+          op: ctx.op,
+          clip: null,
+          parentBox: ctx.boxItem,
+          sig: type + on,
         });
         return;
       }
       const boxIt = emitBox(el, cs, r, ctx, key, false);
       let text = "";
       let ph = false;
-      if (tag === "select") text = (el.selectedOptions && el.selectedOptions[0] && el.selectedOptions[0].text) || "";
-      else if (["submit", "button", "reset"].includes(type)) text = el.value || (type === "submit" ? "Submit" : type === "reset" ? "Reset" : "");
+      if (tag === "select")
+        text =
+          (el.selectedOptions &&
+            el.selectedOptions[0] &&
+            el.selectedOptions[0].text) ||
+          "";
+      else if (["submit", "button", "reset"].includes(type))
+        text =
+          el.value ||
+          (type === "submit" ? "Submit" : type === "reset" ? "Reset" : "");
       else if (type === "password") text = "•".repeat((el.value || "").length);
       else if (["range", "color", "file", "image"].includes(type)) text = "";
       else text = el.value || "";
@@ -998,16 +1554,28 @@
       if (!text.trim()) return;
       const root = document.createElement("div");
       const pad = (side) =>
-        (parseFloat(cs.getPropertyValue(`padding-${side}`)) || 0) + (parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0);
+        (parseFloat(cs.getPropertyValue(`padding-${side}`)) || 0) +
+        (parseFloat(cs.getPropertyValue(`border-${side}-width`)) || 0);
       const isButton = ["submit", "button", "reset"].includes(type);
       let st = styleString(cs, TEXT_PROPS);
       st += `padding:${pad("top")}px ${pad("right")}px ${pad("bottom")}px ${pad("left")}px;margin:0;box-sizing:border-box;width:100%;height:100%;overflow:hidden;`;
-      st += tag === "textarea" ? "display:block;white-space:pre-wrap;" : `display:flex;align-items:center;white-space:pre;${isButton ? "justify-content:center;" : ""}`;
-      if (ph) st += `color:${getComputedStyle(el, "::placeholder").color};-webkit-text-fill-color:currentColor;`;
+      st +=
+        tag === "textarea"
+          ? "display:block;white-space:pre-wrap;"
+          : `display:flex;align-items:center;white-space:pre;${isButton ? "justify-content:center;" : ""}`;
+      if (ph)
+        st += `color:${getComputedStyle(el, "::placeholder").color};-webkit-text-fill-color:currentColor;`;
       root.setAttribute("style", st);
       root.textContent = text;
       textItem(
-        { ...b, layer: ctx.layer, key: key + 0.5, op: ctx.op, clip: clipFor(r, ctx.clip, ctx.layer), parentBox: boxIt || ctx.boxItem },
+        {
+          ...b,
+          layer: ctx.layer,
+          key: key + 0.5,
+          op: ctx.op,
+          clip: clipFor(r, ctx.clip, ctx.layer),
+          parentBox: boxIt || ctx.boxItem,
+        },
         root,
         { ...b },
         cs,
@@ -1026,7 +1594,8 @@
         // transparent wrapper (incl. <slot>): its loose text still renders, styled by it
         let run = [];
         const flushRun = () => {
-          if (ctx.key && run.some((n) => /\S/.test(n.data))) emitRun(el, cs, run, ctx);
+          if (ctx.key && run.some((n) => /\S/.test(n.data)))
+            emitRun(el, cs, run, ctx);
           run = [];
         };
         for (const c of kidsOf(el)) {
@@ -1044,13 +1613,29 @@
       const r = el.getBoundingClientRect();
       // "visually hidden" accessibility text: 1px boxes, clip:rect(0 0 0 0), clip-path:inset(50%)
       // (html/body overflow belongs to the viewport, so a 0px-tall body clips nothing)
-      const clipsSelf = el !== html && el !== body && el !== env.scroller && cs.overflowX !== "visible" && cs.overflowY !== "visible";
+      const clipsSelf =
+        el !== html &&
+        el !== body &&
+        el !== env.scroller &&
+        cs.overflowX !== "visible" &&
+        cs.overflowY !== "visible";
       if (clipsSelf && (r.width <= 2 || r.height <= 2)) return;
-      if (cs.position === "absolute" && /rect\(0px,? 0px,? 0px,? 0px\)/.test(cs.clip)) return;
+      if (
+        cs.position === "absolute" &&
+        /rect\(0px,? 0px,? 0px,? 0px\)/.test(cs.clip)
+      )
+        return;
       if (/inset\(50%\)|circle\(0px/.test(cs.clipPath)) return;
       if (cs.float !== "none" && r.width > 1 && r.height > 1) {
         const n = (p) => parseFloat(cs.getPropertyValue(p)) || 0;
-        floats.push({ el, side: cs.float, l: r.left - n("margin-left"), t: r.top - n("margin-top"), r: r.right + n("margin-right"), b: r.bottom + n("margin-bottom") });
+        floats.push({
+          el,
+          side: cs.float,
+          l: r.left - n("margin-left"),
+          t: r.top - n("margin-top"),
+          r: r.right + n("margin-right"),
+          b: r.bottom + n("margin-bottom"),
+        });
       }
       let layer = ctx.layer;
       let clip = ctx.clip;
@@ -1063,39 +1648,64 @@
       } else if (pos === "sticky" && layer === "world") {
         // stuck (or sitting exactly where it would stick) at the top of its scroller
         const top = parseFloat(cs.top);
-        if (!isNaN(top) && Math.abs(r.top - oy - top) < 2 && r.height < vh * 0.4) {
+        if (
+          !isNaN(top) &&
+          Math.abs(r.top - oy - top) < 2 &&
+          r.height < vh * 0.4
+        ) {
           layer = "over";
           clip = viewClip;
         }
       }
       // z-index counts for positioned boxes and for flex/grid items (even when static)
       const pe = el.parentElement;
-      const flexItem = pos === "static" && pe && /flex|grid/.test(css(pe).display);
+      const flexItem =
+        pos === "static" && pe && /flex|grid/.test(css(pe).display);
       if (pos !== "static" || flexItem) {
         if (cs.zIndex !== "auto") {
           if (zTop == null) zTop = parseInt(cs.zIndex, 10) || 0;
         } else if (pos !== "static") posd = true;
       }
       const keyFn = () => (zTop || 0) * 1e7 + (posd ? 5e6 : 0) + order++;
-      if (layer === "over" && ctx.layer !== "over" && r.top <= 4 && r.width >= vw * 0.8 && r.height > 20 && r.height <= 200) {
-        bars.push({ node: null, r, start: items.length, key: (zTop || 0) * 1e7 + (posd ? 5e6 : 0) + order - 0.5 });
+      if (
+        layer === "over" &&
+        ctx.layer !== "over" &&
+        r.top <= 4 &&
+        r.width >= vw * 0.8 &&
+        r.height > 20 &&
+        r.height <= 200
+      ) {
+        bars.push({
+          node: null,
+          r,
+          start: items.length,
+          key: (zTop || 0) * 1e7 + (posd ? 5e6 : 0) + order - 0.5,
+        });
       }
       const isScroller = !env.isRoot && el === env.scroller;
       const kidLayer = isScroller ? "world" : layer;
       const box = conv(r, layer);
       const visible = cs.visibility === "visible";
       const sized = r.width >= 1 && r.height >= 1;
-      const emit = visible && sized && !!intersect(ltrb(r), clip) && inDoc(box, layer);
+      const emit =
+        visible && sized && !!intersect(ltrb(r), clip) && inDoc(box, layer);
 
       const node = {
-        el, tag, cls: (el.getAttribute && el.getAttribute("class")) || "", layer,
-        start: items.length, end: items.length, kids: [], box,
+        el,
+        tag,
+        cls: (el.getAttribute && el.getAttribute("class")) || "",
+        layer,
+        start: items.length,
+        end: items.length,
+        kids: [],
+        box,
       };
       (parent ? parent.kids : roots).push(node);
 
       if (REPLACED.has(tag) || FORMS.has(tag)) {
         if (emit) {
-          if (FORMS.has(tag)) emitForm(el, cs, r, { ...ctx, layer, clip, op }, keyFn());
+          if (FORMS.has(tag))
+            emitForm(el, cs, r, { ...ctx, layer, clip, op }, keyFn());
           else emitMedia(el, cs, r, { ...ctx, layer, clip, op }, keyFn());
         }
         node.end = items.length;
@@ -1104,7 +1714,14 @@
 
       let boxItem = ctx.boxItem;
       if (emit) {
-        const b = emitBox(el, cs, r, { ...ctx, layer, clip, op }, keyFn(), false);
+        const b = emitBox(
+          el,
+          cs,
+          r,
+          { ...ctx, layer, clip, op },
+          keyFn(),
+          false,
+        );
         if (b) boxItem = b;
       }
 
@@ -1112,20 +1729,37 @@
       if (isScroller) {
         kidClip = fullClip;
         portKey = keyFn();
-      }
-      else if (el !== html && el !== body && (cs.overflowX !== "visible" || cs.overflowY !== "visible")) {
+      } else if (
+        el !== html &&
+        el !== body &&
+        (cs.overflowX !== "visible" || cs.overflowY !== "visible")
+      ) {
         const bl = parseFloat(cs.borderLeftWidth) || 0;
         const bt = parseFloat(cs.borderTopWidth) || 0;
         const br = parseFloat(cs.borderRightWidth) || 0;
         const bb = parseFloat(cs.borderBottomWidth) || 0;
-        kidClip = intersect(clip, { l: r.left + bl, t: r.top + bt, r: r.right - br, b: r.bottom - bb });
+        kidClip = intersect(clip, {
+          l: r.left + bl,
+          t: r.top + bt,
+          r: r.right - br,
+          b: r.bottom - bb,
+        });
         if (!kidClip) {
           node.end = items.length;
           return;
         }
       }
       const blend = cs.mixBlendMode !== "normal" ? cs.mixBlendMode : ctx.blend;
-      const kctx = { op, layer: kidLayer, clip: kidClip, zTop, posd, boxItem, key: keyFn, blend };
+      const kctx = {
+        op,
+        layer: kidLayer,
+        clip: kidClip,
+        zTop,
+        posd,
+        boxItem,
+        key: keyFn,
+        blend,
+      };
 
       // Decide: one text leaf, or a mix of text runs and nested blocks.
       // Closed <details> and content-visibility:hidden still report real boxes for
@@ -1136,12 +1770,18 @@
       }
       let kids = kidsOf(el);
       if (tag === "details" && !el.open) {
-        const sum = kids.find((n) => n.nodeType === 1 && n.localName === "summary");
+        const sum = kids.find(
+          (n) => n.nodeType === 1 && n.localName === "summary",
+        );
         kids = sum ? [sum] : [];
       }
-      const emptyEl = !kids.some((k) => (k.nodeType === 3 && /\S/.test(k.data)) || k.nodeType === 1);
+      const emptyEl = !kids.some(
+        (k) => (k.nodeType === 3 && /\S/.test(k.data)) || k.nodeType === 1,
+      );
       const pctx = { ...kctx, layer, clip };
-      const directText = kids.some((n) => n.nodeType === 3 && /\S/.test(n.data));
+      const directText = kids.some(
+        (n) => n.nodeType === 3 && /\S/.test(n.data),
+      );
       const kinds = [];
       let allRun = !el.shadowRoot;
       let anyText = directText;
@@ -1171,7 +1811,8 @@
       }
 
       if (allRun && anyText && !isScroller) {
-        if (visible && sized && emit) emitLeaf(el, cs, r, { ...kctx, layer }, keyFn());
+        if (visible && sized && emit)
+          emitLeaf(el, cs, r, { ...kctx, layer }, keyFn());
         node.end = items.length;
         return;
       }
@@ -1184,7 +1825,9 @@
       let run = [];
       const flush = () => {
         if (!run.length) return;
-        const hasText = run.some((n) => (n.nodeType === 3 ? /\S/.test(n.data) : /\S/.test(n.textContent)));
+        const hasText = run.some((n) =>
+          n.nodeType === 3 ? /\S/.test(n.data) : /\S/.test(n.textContent),
+        );
         if (hasText) {
           if (visible) emitRun(el, cs, run, kctx);
         } else {
@@ -1206,7 +1849,18 @@
 
     const rootLayer = env.isRoot ? "world" : "under";
     const rootClip = env.isRoot ? fullClip : viewClip;
-    walk(html, { op: 1, layer: rootLayer, clip: rootClip, zTop: null, posd: false, boxItem: null }, null);
+    walk(
+      html,
+      {
+        op: 1,
+        layer: rootLayer,
+        clip: rootClip,
+        zTop: null,
+        posd: false,
+        boxItem: null,
+      },
+      null,
+    );
 
     // --------------------------------------------- repeated components (dup)
     const groups = [];
@@ -1216,7 +1870,13 @@
       return s;
     };
     const similar = (a, b, loose) =>
-      a.w > 0 && b.w > 0 && a.h > 0 && b.h > 0 && a.h / b.h < 1.8 && b.h / a.h < 1.8 && (loose || (a.w / b.w < 1.6 && b.w / a.w < 1.6));
+      a.w > 0 &&
+      b.w > 0 &&
+      a.h > 0 &&
+      b.h > 0 &&
+      a.h / b.h < 1.8 &&
+      b.h / a.h < 1.8 &&
+      (loose || (a.w / b.w < 1.6 && b.w / a.w < 1.6));
     function findGroups(node, inCopy) {
       if (inCopy) return;
       const buckets = new Map();
@@ -1224,7 +1884,12 @@
         const n = k.end - k.start;
         if (n < 1 || n > 48) continue;
         // long single paragraphs read better typed than duplicated
-        if (n === 1 && items[k.start].kind === "text" && items[k.start].text.length > 40) continue;
+        if (
+          n === 1 &&
+          items[k.start].kind === "text" &&
+          items[k.start].text.length > 40
+        )
+          continue;
         const sig = `${k.tag}|${k.cls}|${k.layer}|${kindsSig(k)}`;
         if (!buckets.has(sig)) buckets.set(sig, []);
         buckets.get(sig).push(k);
@@ -1236,7 +1901,11 @@
         const loose = m.end - m.start === 1 && items[m.start].kind === "text";
         const members = list.filter((k) => similar(k.box, m.box, loose));
         if (members.length < 2) continue;
-        const g = { id: groups.length, master: members[0], copies: members.slice(1) };
+        const g = {
+          id: groups.length,
+          master: members[0],
+          copies: members.slice(1),
+        };
         groups.push(g);
         for (const c of g.copies) copies.add(c);
       }
@@ -1267,11 +1936,24 @@
     // ------------------------------------------------------------- tasks
     const tasks = [];
     const mk = (y, spec, deps, layer) => {
-      const t = { id: tasks.length, y, spec, deps, state: "wait", doneAt: 0, layer };
+      const t = {
+        id: tasks.length,
+        y,
+        spec,
+        deps,
+        state: "wait",
+        doneAt: 0,
+        layer,
+      };
       tasks.push(t);
       return t;
     };
-    const KIND_TASK = { rect: "rect", image: "image", text: "text", line: "line" };
+    const KIND_TASK = {
+      rect: "rect",
+      image: "image",
+      text: "text",
+      line: "line",
+    };
     for (const it of items) {
       if (it.copyOf) continue;
       if (it.twinOf) {
@@ -1289,12 +1971,18 @@
       const mItems = items.slice(g.master.start, g.master.end);
       const masterFinals = [];
       for (const it of mItems) if (it.final) masterFinals.push(...it.final);
-      if (g.master.start < g.master.end && items[g.master.start].parentBox && items[g.master.start].parentBox.final)
+      if (
+        g.master.start < g.master.end &&
+        items[g.master.start].parentBox &&
+        items[g.master.start].parentBox.final
+      )
         masterFinals.push(...items[g.master.start].parentBox.final);
       g.src = { items: mItems, box: g.master.box };
       g.dst = g.copies.map((c, k) => {
         const its = items.slice(c.start, c.end).filter((it) => it.group === g);
-        const minY = Math.min(...its.map((it) => (it.kind === "text" ? it.tb.y : it.y)));
+        const minY = Math.min(
+          ...its.map((it) => (it.kind === "text" ? it.tb.y : it.y)),
+        );
         const task = mk(minY, { type: "dup", g, k }, masterFinals, c.layer);
         for (const it of its) {
           it.dupTask = task;
@@ -1305,7 +1993,12 @@
           else if (it.kind === "image" && it.sig !== m.sig) type = "swap";
           else if (it.kind === "rect" && it.sig !== m.sig) type = "restyle";
           if (type) {
-            it.editTask = mk(it.kind === "text" ? it.tb.y : it.y, { type, it }, [task], it.layer);
+            it.editTask = mk(
+              it.kind === "text" ? it.tb.y : it.y,
+              { type, it },
+              [task],
+              it.layer,
+            );
             it.final = [task, it.editTask];
           }
         }
@@ -1315,7 +2008,14 @@
 
     // -------------------------------------------------- guides & snapping
     const guides = [];
-    const texts = items.filter((it) => it.kind === "text" && it.task && it.layer === "world" && it.fs >= 13 && it.tb.w > 30);
+    const texts = items.filter(
+      (it) =>
+        it.kind === "text" &&
+        it.task &&
+        it.layer === "world" &&
+        it.fs >= 13 &&
+        it.tb.w > 30,
+    );
     const BAND = 900;
     const bands = new Map();
     for (const it of texts) {
@@ -1332,11 +2032,24 @@
         byX.get(x).push(it);
       }
       let best = null;
-      for (const [x, l] of byX) if (l.length >= 3 && (!best || l.length > best[1].length)) best = [x, l];
+      for (const [x, l] of byX)
+        if (l.length >= 3 && (!best || l.length > best[1].length))
+          best = [x, l];
       if (best) {
         const top = Math.min(...best[1].map((m) => m.tb.y));
-        const members = best[1].filter((m) => m.tb.y < top + 450).sort((a, b) => b.fs - a.fs).slice(0, 2);
-        const g = { axis: "x", pos: best[0], cur: best[0], op: 1, flash: 0, dragging: false, vis: false };
+        const members = best[1]
+          .filter((m) => m.tb.y < top + 450)
+          .sort((a, b) => b.fs - a.fs)
+          .slice(0, 2);
+        const g = {
+          axis: "x",
+          pos: best[0],
+          cur: best[0],
+          op: 1,
+          flash: 0,
+          dragging: false,
+          vis: false,
+        };
         guides.push(g);
         const gy = Math.min(...members.map((m) => m.tb.y)) - 30;
         g.task = mk(gy, { type: "guide", g }, [], "world");
@@ -1354,11 +2067,20 @@
         byY.get(y).push(it);
       }
       let row = null;
-      for (const [y, l] of byY) if (l.length >= 3 && (!row || l.length > row[1].length)) row = [y, l];
+      for (const [y, l] of byY)
+        if (l.length >= 3 && (!row || l.length > row[1].length)) row = [y, l];
       if (row) {
         const m = row[1].find((it) => !it.task.spec.snap);
         if (m) {
-          const g = { axis: "y", pos: row[0], cur: row[0], op: 1, flash: 0, dragging: false, vis: false };
+          const g = {
+            axis: "y",
+            pos: row[0],
+            cur: row[0],
+            op: 1,
+            flash: 0,
+            dragging: false,
+            vis: false,
+          };
           guides.push(g);
           g.task = mk(row[0] - 30, { type: "guide", g }, [], "world");
           g.deps = [m.task];
@@ -1366,10 +2088,14 @@
         }
       }
     }
-    for (const it of items) if (it.kind === "text" && it.task && it.fs >= 28 && it.tb.h < 400) it.task.spec.grow = true;
+    for (const it of items)
+      if (it.kind === "text" && it.task && it.fs >= 28 && it.tb.h < 400)
+        it.task.spec.grow = true;
     // deps always have lower ids, so one reverse pass propagates the earliest need
     for (const t of tasks) t.gate = t.y;
-    for (let i = tasks.length - 1; i >= 0; i--) for (const d of tasks[i].deps) if (tasks[i].gate < d.gate) d.gate = tasks[i].gate;
+    for (let i = tasks.length - 1; i >= 0; i--)
+      for (const d of tasks[i].deps)
+        if (tasks[i].gate < d.gate) d.gate = tasks[i].gate;
 
     // A sticky header that is transparent at the top of the page still needs
     // something behind it once content scrolls underneath (sites add it on scroll).
@@ -1378,9 +2104,23 @@
       for (const b of bars) {
         const area = b.r.width * b.r.height;
         const covered = items.some(
-          (it) => it.id >= b.start && it.layer === "over" && it.kind === "rect" && it.w * it.h >= area * 0.85 && /rgba?\(/.test(it.css) && !/background-color:\s*rgba\([^)]*,\s*0(\.\d+)?\)/.test(it.css),
+          (it) =>
+            it.id >= b.start &&
+            it.layer === "over" &&
+            it.kind === "rect" &&
+            it.w * it.h >= area * 0.85 &&
+            /rgba?\(/.test(it.css) &&
+            !/background-color:\s*rgba\([^)]*,\s*0(\.\d+)?\)/.test(it.css),
         );
-        if (!covered) backdrops.push({ x: b.r.left, y: b.r.top, w: b.r.width, h: b.r.height, key: b.key, color: pageBg.color });
+        if (!covered)
+          backdrops.push({
+            x: b.r.left,
+            y: b.r.top,
+            w: b.r.width,
+            h: b.r.height,
+            key: b.key,
+            color: pageBg.color,
+          });
       }
 
     return { items, tasks, groups, guides, docW, docH, backdrops, portKey };
@@ -1415,7 +2155,11 @@
           seq += s;
         } else if (c.nodeType === 1) {
           // media, and empty styled boxes (mask icons, dots, swatches) appear in one keystroke
-          if (ATOMIC.has(c.localName) || c instanceof SVGElement || (!/\S/.test(c.textContent) && c.style && boxyStyle(c.style))) {
+          if (
+            ATOMIC.has(c.localName) ||
+            c instanceof SVGElement ||
+            (!/\S/.test(c.textContent) && c.style && boxyStyle(c.style))
+          ) {
             units.push({ e: c, len: 1, box, on: true });
             seq += "□";
           } else {
@@ -1560,7 +2304,11 @@
       const all = document.body ? document.body.getElementsByTagName("*") : [];
       for (let i = 0; i < all.length && i < 20000; i++) {
         const el = all[i];
-        if (el.scrollHeight <= el.clientHeight + 40 || el.clientHeight < innerHeight * 0.4) continue;
+        if (
+          el.scrollHeight <= el.clientHeight + 40 ||
+          el.clientHeight < innerHeight * 0.4
+        )
+          continue;
         const oy = getComputedStyle(el).overflowY;
         if (!/(auto|scroll|overlay)/.test(oy)) continue;
         const r = el.getBoundingClientRect();
@@ -1601,7 +2349,13 @@
           vh: scroller.clientHeight,
         };
       },
-      scrollHeight: () => (isRoot ? Math.max(se.scrollHeight, document.body ? document.body.scrollHeight : 0) : scroller.scrollHeight),
+      scrollHeight: () =>
+        isRoot
+          ? Math.max(
+              se.scrollHeight,
+              document.body ? document.body.scrollHeight : 0,
+            )
+          : scroller.scrollHeight,
       scrollWidth: () => (isRoot ? se.scrollWidth : scroller.scrollWidth),
       scrollTo(y, x) {
         const opts = { top: y, behavior: "instant" };
@@ -1624,7 +2378,10 @@
       this.env = env;
       this.frozen = null;
       // (<swarm-rebuild> is the old host tag; an instance orphaned by an extension update can leave one behind)
-      for (const old of document.querySelectorAll("swarm-rebuild, [data-swarm-rebuild]")) old.remove();
+      for (const old of document.querySelectorAll(
+        "swarm-rebuild, [data-swarm-rebuild]",
+      ))
+        old.remove();
       // The overlay holds screenshot crops of cross-origin iframes and video, which the page's own
       // scripts must never be able to read back. So: a closed shadow root, on a plain <div> rather
       // than a custom tag (a page could define that tag and reach a closed root via ElementInternals).
@@ -1697,12 +2454,23 @@
     }
 
     makeIntroLogo() {
-      const links = [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]')];
+      const links = [
+        ...document.querySelectorAll(
+          'link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]',
+        ),
+      ];
       const sized = links
-        .map((l) => ({ href: l.href, s: parseInt((l.getAttribute("sizes") || "0").split("x")[0], 10) || (l.rel.includes("apple") ? 180 : 32) }))
+        .map((l) => ({
+          href: l.href,
+          s:
+            parseInt((l.getAttribute("sizes") || "0").split("x")[0], 10) ||
+            (l.rel.includes("apple") ? 180 : 32),
+        }))
         .filter((l) => l.href)
         .sort((a, b) => b.s - a.s);
-      const label = (document.title || location.hostname || "?").replace(/^www\./, "").trim();
+      const label = (document.title || location.hostname || "?")
+        .replace(/^www\./, "")
+        .trim();
       const mono = () => {
         this.intro.innerHTML = "";
         const d = document.createElement("div");
@@ -1710,7 +2478,9 @@
         d.textContent = (label[0] || "?").toUpperCase();
         this.intro.appendChild(d);
       };
-      const href = sized.length ? sized[0].href : location.origin + "/favicon.ico";
+      const href = sized.length
+        ? sized[0].href
+        : location.origin + "/favicon.ico";
       const img = document.createElement("img");
       img.onerror = mono;
       img.src = href;
@@ -1773,8 +2543,13 @@
       this.backdrops = (model.backdrops || []).map((b) => {
         const d = document.createElement("div");
         d.className = "bd";
-        const rgb = (b.color.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).join(",");
-        d.setAttribute("style", `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;background:rgba(${rgb},.82);`);
+        const rgb = (b.color.match(/[\d.]+/g) || [255, 255, 255])
+          .slice(0, 3)
+          .join(",");
+        d.setAttribute(
+          "style",
+          `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;background:rgba(${rgb},.82);`,
+        );
         this.over.insertBefore(d, this.over.firstChild);
         return d;
       });
@@ -1810,7 +2585,9 @@
       if (tw && it._tv !== tw.v) {
         it._tv = tw.v;
         it.vis = tw.vis;
-        it.shown = tw.total ? Math.round((tw.shown / tw.total) * it.total) : it.total;
+        it.shown = tw.total
+          ? Math.round((tw.shown / tw.total) * it.total)
+          : it.total;
         it.dx = tw.dx;
         it.dy = tw.dy;
         it.scale = tw.scale;
@@ -1834,7 +2611,9 @@
       if (it.kind === "line") {
         n.style.transform = `translate(${it.dx}px,${it.dy}px)`;
         const pts = it.pts.slice(0, it.placed);
-        const d = pts.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") + (it.shut ? " Z" : "");
+        const d =
+          pts.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") +
+          (it.shut ? " Z" : "");
         const path = n.firstChild.firstChild;
         path.setAttribute("d", d);
         path.setAttribute("stroke", it.stroke);
@@ -1852,7 +2631,9 @@
       n.style.height = h + "px";
       const c = it.clip;
       n.style.clipPath =
-        it.done && c ? `inset(${Math.max(0, c.t - it.y)}px ${Math.max(0, it.x + it.w - c.r)}px ${Math.max(0, it.y + it.h - c.b)}px ${Math.max(0, c.l - it.x)}px)` : "";
+        it.done && c
+          ? `inset(${Math.max(0, c.t - it.y)}px ${Math.max(0, it.x + it.w - c.r)}px ${Math.max(0, it.y + it.h - c.b)}px ${Math.max(0, c.l - it.x)}px)`
+          : "";
 
       if (it.kind === "rect") {
         const css = it.mode === "master" ? it.copyOf.css : it.css;
@@ -1861,7 +2642,11 @@
           n._css = css;
         }
         n.classList.toggle("st", !!it.styled);
-        n.style.borderRadius = it.styled ? (it.mode === "master" ? it.copyOf.radius : it.radius) : "0px";
+        n.style.borderRadius = it.styled
+          ? it.mode === "master"
+            ? it.copyOf.radius
+            : it.radius
+          : "0px";
       } else if (it.kind === "image") {
         const src = it.mode === "master" ? it.copyOf : it;
         if (n._src !== src) {
@@ -1875,7 +2660,10 @@
           if (m.localName === "video") {
             m.muted = true;
             const t = parseFloat(m.getAttribute("data-t"));
-            if (t > 0) m.addEventListener("loadedmetadata", () => (m.currentTime = t), { once: true });
+            if (t > 0)
+              m.addEventListener("loadedmetadata", () => (m.currentTime = t), {
+                once: true,
+              });
             if (m.hasAttribute("data-play")) m.play().catch(() => {});
           }
           n._src = src;
@@ -1886,7 +2674,10 @@
               fr.className = "fr";
               n.appendChild(fr);
             }
-            fr.setAttribute("style", src.frame + `border-radius:${src.radius};`);
+            fr.setAttribute(
+              "style",
+              src.frame + `border-radius:${src.radius};`,
+            );
           }
         }
         n.classList.toggle("st", !!it.styled);
@@ -1915,11 +2706,19 @@
             it._caret.className = "caret";
           }
           const last = it._last;
-          if (last && last.parentNode) last.parentNode.insertBefore(it._caret, last.nextSibling);
+          if (last && last.parentNode)
+            last.parentNode.insertBefore(it._caret, last.nextSibling);
           else content.insertBefore(it._caret, content.firstChild);
         } else if (it._caret && it._caret.parentNode) it._caret.remove();
         if (it.scale !== 1) {
-          const ox = it.tb.x - it.x + (it.align === "center" ? it.tb.w / 2 : it.align === "right" || it.align === "end" ? it.tb.w : 0);
+          const ox =
+            it.tb.x -
+            it.x +
+            (it.align === "center"
+              ? it.tb.w / 2
+              : it.align === "right" || it.align === "end"
+                ? it.tb.w
+                : 0);
           n.style.transformOrigin = `${ox}px ${it.tb.y - it.y}px`;
         }
       }
@@ -1933,7 +2732,8 @@
         if (!el) {
           el = document.createElement("div");
           el.className = "cursor";
-          el.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"></svg>';
+          el.innerHTML =
+            '<svg width="28" height="28" viewBox="0 0 28 28"></svg>';
           this.cursorsEl.appendChild(el);
           this.cursorEls.set(c.id, el);
           el._shape = "";
@@ -1972,7 +2772,10 @@
       for (const g of E.guides) {
         if (!g.vis || g.op <= 0) continue;
         const sw = 1 + g.flash;
-        const flt = g.flash > 0 ? ` style="filter:drop-shadow(0 0 ${f1(2 + g.flash * 3)}px ${RED})"` : "";
+        const flt =
+          g.flash > 0
+            ? ` style="filter:drop-shadow(0 0 ${f1(2 + g.flash * 3)}px ${RED})"`
+            : "";
         if (g.axis === "x") {
           const x = X(g.cur);
           s += `<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="${RED}" stroke-width="${sw}" opacity="${f1(g.op)}"${flt}/>`;
@@ -1983,11 +2786,14 @@
       }
       for (const it of E.editLines) {
         const st = it.layer !== "world";
-        const pts = it.pts.slice(0, it.placed).map((p) => [X(p.x + it.dx, st), Y(p.y + it.dy, st)]);
+        const pts = it.pts
+          .slice(0, it.placed)
+          .map((p) => [X(p.x + it.dx, st), Y(p.y + it.dy, st)]);
         const o = it.owner;
         const all = o ? [...pts, [X(o.x, o.sticky), Y(o.y, o.sticky)]] : pts;
         s += `<polyline points="${all.map((p) => p.join(",")).join(" ")}${it.shut && pts[0] ? " " + pts[0].join(",") : ""}" fill="none" stroke="${BLUE}" stroke-width="1.5"/>`;
-        for (const p of pts) s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#fff" stroke="${BLUE}" stroke-width="1.5"/>`;
+        for (const p of pts)
+          s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#fff" stroke="${BLUE}" stroke-width="1.5"/>`;
       }
       const rt = E.rulers.t;
       for (const c of E.cursors) {
@@ -2008,9 +2814,15 @@
             if (v.rulerLines && rt > 0.05)
               s += `<g stroke="${BLUE}" stroke-width="1" stroke-dasharray="2 2" opacity="${f1(rt)}"><line x1="${RULER}" x2="${x}" y1="${f1(y + h / 2)}" y2="${f1(y + h / 2)}"/><line x1="${f1(x + w / 2)}" x2="${f1(x + w / 2)}" y1="${RULER}" y2="${y}"/></g>`;
             if (v.handles)
-              for (const [hx, hy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]])
+              for (const [hx, hy] of [
+                [x, y],
+                [x + w, y],
+                [x, y + h],
+                [x + w, y + h],
+              ])
                 s += `<rect x="${f1(hx - 3.5)}" y="${f1(hy - 3.5)}" width="7" height="7" fill="#fff" stroke="${col}" stroke-width="1"/>`;
-            if (v.badge && w > 0) b += `<div class="badge" style="left:${f1(x + w / 2)}px;top:${f1(y + h + 8)}px;background:${col}">${v.badge}</div>`;
+            if (v.badge && w > 0)
+              b += `<div class="badge" style="left:${f1(x + w / 2)}px;top:${f1(y + h + 8)}px;background:${col}">${v.badge}</div>`;
           } else if (v.t === "measure") {
             const a = { x: X(v.a.x, st), y: Y(v.a.y, st) };
             const z = { x: X(v.b.x, st), y: Y(v.b.y, st) };
@@ -2051,14 +2863,16 @@
         const x = f1(c - vp.sx + vp.ox);
         const major = c % step === 0;
         u += `<line x1="${x}" x2="${x}" y1="${major ? 13 : 16}" y2="${RULER}" stroke="#5E5E5E"/>`;
-        if (major) u += `<text x="${f1(x + 3)}" y="11" class="rtext">${c}</text>`;
+        if (major)
+          u += `<text x="${f1(x + 3)}" y="11" class="rtext">${c}</text>`;
       }
       const y0 = Math.floor((vp.sy - vp.oy) / step) * step;
       for (let c = y0; c - vp.sy + vp.oy < H; c += step / 2) {
         const y = f1(c - vp.sy + vp.oy);
         const major = c % step === 0;
         a += `<line y1="${y}" y2="${y}" x1="${major ? 13 : 16}" x2="${RULER}" stroke="#5E5E5E"/>`;
-        if (major) a += `<text x="11" y="${f1(y - 3)}" class="rtext" transform="rotate(-90 11 ${f1(y - 3)})">${c}</text>`;
+        if (major)
+          a += `<text x="11" y="${f1(y - 3)}" class="rtext" transform="rotate(-90 11 ${f1(y - 3)})">${c}</text>`;
       }
       for (const c of E.cursors) {
         if (!c.ov || c.sticky) continue;
@@ -2068,8 +2882,13 @@
           const r = f1(v.b.x + v.b.w - vp.sx + vp.ox);
           const tp = f1(v.b.y - vp.sy + vp.oy);
           const bt = f1(v.b.y + v.b.h - vp.sy + vp.oy);
-          u = `<rect x="${l}" y="0" width="${f1(r - l)}" height="${RULER}" fill="rgba(13,153,255,0.22)"/>` + u + `<text x="${f1(l + 3)}" y="11" class="rtext rsel">${Math.round(v.b.x)}</text>`;
-          a = `<rect y="${tp}" x="0" height="${f1(bt - tp)}" width="${RULER}" fill="rgba(13,153,255,0.22)"/>` + a;
+          u =
+            `<rect x="${l}" y="0" width="${f1(r - l)}" height="${RULER}" fill="rgba(13,153,255,0.22)"/>` +
+            u +
+            `<text x="${f1(l + 3)}" y="11" class="rtext rsel">${Math.round(v.b.x)}</text>`;
+          a =
+            `<rect y="${tp}" x="0" height="${f1(bt - tp)}" width="${RULER}" fill="rgba(13,153,255,0.22)"/>` +
+            a;
         }
       }
       for (const g of E.guides) {
@@ -2137,7 +2956,10 @@
       const vp = this.vp;
       for (let n = 0; n < INTRO_AGENTS; n++) {
         const side = n % 2 === 0;
-        const p = this.fromViewport(side ? vp.ox - 40 - rand(0, 200) : vp.ox + vp.vw + 40 + rand(0, 200), vp.oy + rand(0.05, 0.95) * vp.vh);
+        const p = this.fromViewport(
+          side ? vp.ox - 40 - rand(0, 200) : vp.ox + vp.vw + 40 + rand(0, 200),
+          vp.oy + rand(0.05, 0.95) * vp.vh,
+        );
         const c = this.makeCursor(p.x, p.y, n < MIN_AGENTS);
         c.follow = true;
         this.cursors.push(c);
@@ -2158,16 +2980,30 @@
       const id = this.nextId++;
       const fast = Math.random() < 0.25;
       return {
-        id, x, y, home,
+        id,
+        x,
+        y,
+        home,
         name: NAMES[id % NAMES.length],
         color: COLORS[id % COLORS.length],
-        shape: "arrow", press: 0, task: null, gen: null, ov: null,
-        idleFor: 0, leaving: false, worked: false, sticky: false,
-        vx: 0, vy: 0, angle: 0,
+        shape: "arrow",
+        press: 0,
+        task: null,
+        gen: null,
+        ov: null,
+        idleFor: 0,
+        leaving: false,
+        worked: false,
+        sticky: false,
+        vx: 0,
+        vy: 0,
+        angle: 0,
         speed: fast ? rand(1000, 1500) : rand(300, 750),
         force: fast ? rand(3500, 6000) : rand(700, 1800),
         spin: fast ? rand(2.2, 3.4) : rand(0.8, 1.8),
-        curl: rand(-1, 1), orbit: rand(70, 170), follow: false,
+        curl: rand(-1, 1),
+        orbit: rand(70, 170),
+        follow: false,
       };
     }
 
@@ -2188,7 +3024,9 @@
     // screen position of a cursor / an item (for panning and loudness)
     scr(c) {
       const vp = this.vp;
-      return c.sticky ? { x: c.x, y: c.y } : { x: c.x - vp.sx + vp.ox, y: c.y - vp.sy + vp.oy };
+      return c.sticky
+        ? { x: c.x, y: c.y }
+        : { x: c.x - vp.sx + vp.ox, y: c.y - vp.sy + vp.oy };
     }
 
     sfxPlace(kind, it, b) {
@@ -2222,11 +3060,24 @@
         let h = it.tb.h;
         if (it.editing && !it.selAll && it.total) {
           const lines = Math.max(1, Math.round(it.tb.h / it.lh));
-          h = Math.min(it.tb.h, Math.max(it.lh, Math.ceil((it.shown / it.total) * lines) * it.lh));
+          h = Math.min(
+            it.tb.h,
+            Math.max(it.lh, Math.ceil((it.shown / it.total) * lines) * it.lh),
+          );
         }
         const s = it.scale;
-        const ax = it.align === "center" ? it.tb.w * (1 - s) / 2 : it.align === "right" || it.align === "end" ? it.tb.w * (1 - s) : 0;
-        return { x: it.tb.x + it.dx + ax, y: it.tb.y + it.dy, w: it.tb.w * s, h: h * s };
+        const ax =
+          it.align === "center"
+            ? (it.tb.w * (1 - s)) / 2
+            : it.align === "right" || it.align === "end"
+              ? it.tb.w * (1 - s)
+              : 0;
+        return {
+          x: it.tb.x + it.dx + ax,
+          y: it.tb.y + it.dy,
+          w: it.tb.w * s,
+          h: h * s,
+        };
       }
       if (it.kind === "line") {
         return { x: it.x + it.dx, y: it.y + it.dy, w: it.w, h: it.h };
@@ -2243,11 +3094,21 @@
       const bs = list.map((it) => this.bounds(it));
       const x = Math.min(...bs.map((b) => b.x));
       const y = Math.min(...bs.map((b) => b.y));
-      return { x, y, w: Math.max(...bs.map((b) => b.x + b.w)) - x, h: Math.max(...bs.map((b) => b.y + b.h)) - y };
+      return {
+        x,
+        y,
+        w: Math.max(...bs.map((b) => b.x + b.w)) - x,
+        h: Math.max(...bs.map((b) => b.y + b.h)) - y,
+      };
     }
 
     underline(it, b) {
-      return { x: b.x, y: b.y + (it.lh * 0.5 + it.fs * 0.42) * it.scale, w: Math.min(b.w, it.tb.w * it.scale), h: 0 };
+      return {
+        x: b.x,
+        y: b.y + (it.lh * 0.5 + it.fs * 0.42) * it.scale,
+        w: Math.min(b.w, it.tb.w * it.scale),
+        h: 0,
+      };
     }
 
     selection(it, extra) {
@@ -2290,7 +3151,11 @@
       for (const t of list) {
         const y = this.taskY(t);
         const u = y >= top && y <= bot ? 0 : y < top ? 1 : 2;
-        const s = u * 1e6 + (u === 1 ? top - y : y) * 0.6 + Math.abs(y - cy) * 0.4 - (t.spec.type === "guide" ? 5e5 : 0);
+        const s =
+          u * 1e6 +
+          (u === 1 ? top - y : y) * 0.6 +
+          Math.abs(y - cy) * 0.4 -
+          (t.spec.type === "guide" ? 5e5 : 0);
         if (s < bestS) {
           bestS = s;
           best = t;
@@ -2302,7 +3167,12 @@
     // work that's unlocked but unfinished (things past the frontier need scrolling, not waiting)
     backlog() {
       let n = 0;
-      for (const t of this.tasks) if (t.state !== "done" && (t.layer !== "world" || t.gate <= this.frontier)) n++;
+      for (const t of this.tasks)
+        if (
+          t.state !== "done" &&
+          (t.layer !== "world" || t.gate <= this.frontier)
+        )
+          n++;
       return n;
     }
 
@@ -2310,12 +3180,24 @@
       dt = Math.min(dt, 0.05);
       this.time += dt;
       const vp = (this.vp = this.view.vp);
-      const sv = Math.abs(vp.sy - (this.lastScroll == null ? vp.sy : this.lastScroll)) / Math.max(dt, 0.001);
+      const sv =
+        Math.abs(vp.sy - (this.lastScroll == null ? vp.sy : this.lastScroll)) /
+        Math.max(dt, 0.001);
       this.lastScroll = vp.sy;
-      this.vel = Math.max(this.vel * Math.exp(-dt * 1.2), this.vel * 0.7 + sv * 0.3);
+      this.vel = Math.max(
+        this.vel * Math.exp(-dt * 1.2),
+        this.vel * 0.7 + sv * 0.3,
+      );
       if (this.started) this.frontier = Math.max(this.frontier, this.viewBot);
       const avail = this.started ? this.available() : [];
-      this.tempo = clamp(2.1 + this.vel / 900 + (avail.length / Math.max(1, this.cursors.length)) * 0.5, 2.1, 4.5) * this.speed;
+      this.tempo =
+        clamp(
+          2.1 +
+            this.vel / 900 +
+            (avail.length / Math.max(1, this.cursors.length)) * 0.5,
+          2.1,
+          4.5,
+        ) * this.speed;
 
       if (this.rulers.want > 0) this.rulers.lastNeed = this.time;
       const rt = this.time - this.rulers.lastNeed < 0.7 ? 1 : 0;
@@ -2327,10 +3209,17 @@
         if (g.flash > 0) g.flash = Math.max(0, g.flash - dt * 1.5);
         const deps = this.guideDeps.get(g) || [];
         if (g.shownAt == null) g.shownAt = this.time;
-        if (!g.dragging && g.op > 0 && this.time - g.shownAt > 7 && !deps.some((t) => t.state === "active")) g.op = Math.max(0, g.op - dt * 1.2);
+        if (
+          !g.dragging &&
+          g.op > 0 &&
+          this.time - g.shownAt > 7 &&
+          !deps.some((t) => t.state === "active")
+        )
+          g.op = Math.max(0, g.op - dt * 1.2);
         else if (!g.dragging && deps.every((t) => t.state === "done")) {
           const last = Math.max(0, ...deps.map((t) => t.doneAt));
-          if (this.time - last > 1.2 && g.op > 0) g.op = Math.max(0, g.op - dt * 1.2);
+          if (this.time - last > 1.2 && g.op > 0)
+            g.op = Math.max(0, g.op - dt * 1.2);
         }
       }
 
@@ -2355,7 +3244,8 @@
       }
       if (!this.started) {
         const center = this.fromViewport(vp.ox + vp.vw / 2, vp.oy + vp.vh / 2);
-        if (this.follow(dt, this.cursors, center, 0.7) && this.ready) this.start();
+        if (this.follow(dt, this.cursors, center, 0.7) && this.ready)
+          this.start();
         return;
       }
       if (this.cursors.some((c) => c.follow))
@@ -2365,12 +3255,23 @@
         );
 
       this.spawnCooldown -= dt;
-      const want = clamp(MIN_AGENTS + Math.floor(this.vel / 40) + Math.floor(avail.length / 2), MIN_AGENTS, MAX_AGENTS);
+      const want = clamp(
+        MIN_AGENTS + Math.floor(this.vel / 40) + Math.floor(avail.length / 2),
+        MIN_AGENTS,
+        MAX_AGENTS,
+      );
       const active = this.cursors.filter((c) => !c.leaving).length;
       const busy = this.cursors.filter((c) => c.task).length;
-      if (active < want && avail.length > active - busy && this.spawnCooldown <= 0) {
+      if (
+        active < want &&
+        avail.length > active - busy &&
+        this.spawnCooldown <= 0
+      ) {
         const left = Math.random() < 0.5;
-        const p = this.fromViewport(left ? vp.ox - 40 : vp.ox + vp.vw + 40, vp.oy + rand(0.2, 0.8) * vp.vh);
+        const p = this.fromViewport(
+          left ? vp.ox - 40 : vp.ox + vp.vw + 40,
+          vp.oy + rand(0.2, 0.8) * vp.vh,
+        );
         this.cursors.push(this.makeCursor(p.x, p.y));
         this.spawnCooldown = 0.035;
       }
@@ -2396,10 +3297,17 @@
       for (const c of [...this.cursors]) {
         if (c.follow) continue;
         c.press = Math.max(0, c.press - dt * 6);
-        if (c.angle !== 0) c.angle = Math.abs(c.angle) < 0.5 ? 0 : c.angle * (1 - Math.min(1, dt * 10));
+        if (c.angle !== 0)
+          c.angle =
+            Math.abs(c.angle) < 0.5 ? 0 : c.angle * (1 - Math.min(1, dt * 10));
         if (!c.task) {
           c.idleFor += dt;
-          if (!c.leaving && c.idleFor > 2.5 && this.cursors.filter((m) => !m.leaving).length > MIN_AGENTS && !c.home) {
+          if (
+            !c.leaving &&
+            c.idleFor > 2.5 &&
+            this.cursors.filter((m) => !m.leaving).length > MIN_AGENTS &&
+            !c.home
+          ) {
             c.leaving = true;
             c.gen = this.leave(c);
           }
@@ -2432,15 +3340,25 @@
       if (this.mouse) return this.fromViewport(this.mouse.x, this.mouse.y);
       const t = this.time;
       const vp = this.vp;
-      return this.fromViewport(vp.ox + vp.vw * (0.5 + 0.28 * Math.sin(t * 0.37)), vp.oy + vp.vh * (0.5 + 0.25 * Math.sin(t * 0.53 + 1)));
+      return this.fromViewport(
+        vp.ox + vp.vw * (0.5 + 0.28 * Math.sin(t * 0.37)),
+        vp.oy + vp.vh * (0.5 + 0.25 * Math.sin(t * 0.53 + 1)),
+      );
     }
 
     flock(dt) {
       this.spawnCooldown -= dt;
-      if (this.cursors.length < FLOCK_AGENTS && this.spawnCooldown <= 0 && !this.releasing) {
+      if (
+        this.cursors.length < FLOCK_AGENTS &&
+        this.spawnCooldown <= 0 &&
+        !this.releasing
+      ) {
         const vp = this.vp;
         const left = Math.random() < 0.5;
-        const p = this.fromViewport(left ? vp.ox - 30 : vp.ox + vp.vw + 30, vp.oy + rand(0.1, 0.9) * vp.vh);
+        const p = this.fromViewport(
+          left ? vp.ox - 30 : vp.ox + vp.vw + 30,
+          vp.oy + rand(0.1, 0.9) * vp.vh,
+        );
         const c = this.makeCursor(p.x, p.y);
         c.follow = true;
         this.cursors.push(c);
@@ -2449,7 +3367,8 @@
       if (this.releasing) {
         for (const c of [...this.cursors]) {
           if (!c.gen) c.gen = this.leave(c);
-          if (c.gen.next(dt).done) this.cursors.splice(this.cursors.indexOf(c), 1);
+          if (c.gen.next(dt).done)
+            this.cursors.splice(this.cursors.indexOf(c), 1);
         }
         return;
       }
@@ -2458,7 +3377,9 @@
 
     // Boids-ish orbit around a target, ported from the original.
     follow(dt, list, target, scale = 1) {
-      const m = this.mouse ? this.fromViewport(this.mouse.x, this.mouse.y) : null;
+      const m = this.mouse
+        ? this.fromViewport(this.mouse.x, this.mouse.y)
+        : null;
       const o = target || this.flockTarget();
       const time = this.time;
       if (m && this.lastT && dt > 0) {
@@ -2482,7 +3403,10 @@
         const tang = 300 * (0.7 + c.spin * 0.2) * swirl;
         const rad = clamp((rr - d) * 4, -2600, 1400);
         const far = Math.min(1, Math.max(0, (d - rr) / 600));
-        want.push([-ny * tang + nx * rad - ny * c.curl * 400 * far, nx * tang + ny * rad + nx * c.curl * 400 * far]);
+        want.push([
+          -ny * tang + nx * rad - ny * c.curl * 400 * far,
+          nx * tang + ny * rad + nx * c.curl * 400 * far,
+        ]);
       }
       for (let i = 0; i < list.length; i++) {
         const c = list[i];
@@ -2504,7 +3428,10 @@
           fx = fx * 0.7 + (ax / wsum) * 0.3;
           fy = fy * 0.7 + (ay / wsum) * 0.3;
         }
-        const dist = Math.max(0, Math.hypot(c.x - o.x, c.y - o.y) - 180 * scale);
+        const dist = Math.max(
+          0,
+          Math.hypot(c.x - o.x, c.y - o.y) - 180 * scale,
+        );
         const maxV = c.speed * (1.3 + Math.min(3.2, dist / 90));
         const L = Math.hypot(fx, fy);
         if (L > maxV) {
@@ -2547,7 +3474,12 @@
         }
       for (const c of list) {
         if (Math.hypot(c.vx, c.vy) < 30) continue;
-        const d = ((((Math.atan2(c.vy, c.vx) * 180) / Math.PI + 128 - c.angle + 540) % 360) + 360) % 360 - 180;
+        const d =
+          (((((Math.atan2(c.vy, c.vx) * 180) / Math.PI + 128 - c.angle + 540) %
+            360) +
+            360) %
+            360) -
+          180;
         c.angle += d * Math.min(1, dt * 8);
         c.press = Math.max(0, c.press - dt * 6);
       }
@@ -2573,8 +3505,13 @@
         if (o.onStep) o.onStep();
         return;
       }
-      const dur = clamp(0.12 + Math.sqrt(dist) * 0.021, 0.14, 0.9) / (o.speed || 1);
-      const bend = (o.bend != null ? o.bend : (Math.random() < 0.5 ? -1 : 1) * rand(0.04, 0.14)) * Math.min(dist, 600);
+      const dur =
+        clamp(0.12 + Math.sqrt(dist) * 0.021, 0.14, 0.9) / (o.speed || 1);
+      const bend =
+        (o.bend != null
+          ? o.bend
+          : (Math.random() < 0.5 ? -1 : 1) * rand(0.04, 0.14)) *
+        Math.min(dist, 600);
       let t = 0;
       while (t < dur) {
         t += (yield) * this.tempo;
@@ -2617,7 +3554,14 @@
           budget -= d * k;
           i++;
         }
-        if (c && this.sfx && i > it.shown) this.sfx.key(this.scr(c).x, this.vp.vw, c.id, i - it.shown, /\s/.test(it.seq.slice(it.shown, i)) ? 1 : 0);
+        if (c && this.sfx && i > it.shown)
+          this.sfx.key(
+            this.scr(c).x,
+            this.vp.vw,
+            c.id,
+            i - it.shown,
+            /\s/.test(it.seq.slice(it.shown, i)) ? 1 : 0,
+          );
         it.shown = i;
         bump(it);
       }
@@ -2628,7 +3572,10 @@
         const vp = this.vp;
         const top = this.viewTop;
         const bot = this.viewBot;
-        const p = { x: rand(vp.sx + vp.vw * 0.17, vp.sx + vp.vw * 0.83), y: rand(top + (bot - top) * 0.2, top + (bot - top) * 0.8) };
+        const p = {
+          x: rand(vp.sx + vp.vw * 0.17, vp.sx + vp.vw * 0.83),
+          y: rand(top + (bot - top) * 0.2, top + (bot - top) * 0.8),
+        };
         yield* this.moveTo(c, p, { speed: 0.35 });
         let w = rand(0.4, 1.4);
         while (w > 0) {
@@ -2644,7 +3591,10 @@
         c,
         () => {
           const vp = this.vp;
-          return this.fromViewport(right ? vp.ox + vp.vw + 60 : vp.ox - 60, c.y - this.viewTop + vp.oy);
+          return this.fromViewport(
+            right ? vp.ox + vp.vw + 60 : vp.ox - 60,
+            c.y - this.viewTop + vp.oy,
+          );
         },
         { speed: 0.8 },
       );
@@ -2680,8 +3630,14 @@
       const screen = c.sticky;
       const right = screen ? vp.ox + vp.vw : vp.sx + vp.vw;
       const bot = screen ? vp.oy + vp.vh : this.viewBot;
-      const x = it.x + it.w > right - 16 ? Math.max(it.x + Math.min(it.w, 40), right - 30) : it.x + it.w;
-      const y = it.y + it.h > bot - 16 ? Math.max(it.y + Math.min(it.h, 40), bot - 40) : it.y + it.h;
+      const x =
+        it.x + it.w > right - 16
+          ? Math.max(it.x + Math.min(it.w, 40), right - 30)
+          : it.x + it.w;
+      const y =
+        it.y + it.h > bot - 16
+          ? Math.max(it.y + Math.min(it.h, 40), bot - 40)
+          : it.y + it.h;
       return { x: Math.min(x, it.x + it.w), y: Math.min(y, it.y + it.h) };
     }
 
@@ -2748,7 +3704,11 @@
       }
       it.owner = null;
       bump(it);
-      yield* this.moveTo(c, { x: c.x + rand(14, 30), y: c.y + rand(10, 24) }, { speed: 1.4 });
+      yield* this.moveTo(
+        c,
+        { x: c.x + rand(14, 30), y: c.y + rand(10, 24) },
+        { speed: 1.4 },
+      );
       yield* this.wait(0.3);
       it.edit = false;
       this.editLines.delete(it);
@@ -2777,7 +3737,15 @@
       } else {
         c.press = 1;
         const ghost = { x: b0.x, y: b0.y, w: 0, h: 0 };
-        c.ov = () => [{ t: "box", b: ghost, handles: true, badge: `${Math.round(ghost.w)} × ${Math.round(ghost.h)}`, rulerLines: true }];
+        c.ov = () => [
+          {
+            t: "box",
+            b: ghost,
+            handles: true,
+            badge: `${Math.round(ghost.w)} × ${Math.round(ghost.h)}`,
+            rulerLines: true,
+          },
+        ];
         yield* this.moveTo(
           c,
           { x: b0.x + b0.w, y: b0.y + lineH },
@@ -2798,7 +3766,11 @@
       bump(it);
       c.shape = "ibeam";
       c.ov = () => [{ t: "box", b: this.bounds(it) }];
-      yield* this.moveTo(c, { x: c.x + rand(-30, 10), y: c.y + rand(10, 30) }, { speed: 1.5 });
+      yield* this.moveTo(
+        c,
+        { x: c.x + rand(-30, 10), y: c.y + rand(10, 30) },
+        { speed: 1.5 },
+      );
       yield* this.type(it, c);
       yield* this.wait(0.12);
       it.editing = false;
@@ -2807,7 +3779,9 @@
       c.shape = "arrow";
       c.ov = () => [this.selection(it)];
       if (grow) {
-        const steps = [24, 32, 40, 48, 56, 64, 72, 88, 104].filter((s) => s < it.fs && s > 18);
+        const steps = [24, 32, 40, 48, 56, 64, 72, 88, 104].filter(
+          (s) => s < it.fs && s > 18,
+        );
         let k = 0;
         for (const s of [...steps, it.fs]) {
           yield* this.wait(0.06);
@@ -2822,12 +3796,16 @@
       if (guide) {
         // give the guide a moment to land; never block a cursor on it
         let waited = 0;
-        while (guide.task.state !== "done" && waited < 1.6) waited += (yield) * this.tempo;
+        while (guide.task.state !== "done" && waited < 1.6)
+          waited += (yield) * this.tempo;
         if (guide.task.state !== "done") guide = null;
       }
       if (guide) {
         const u = this.bounds(it);
-        const a = { x: u.x + Math.min(u.w * 0.4, 60) + rand(-6, 6), y: u.y + Math.min(u.h * 0.5, 22) };
+        const a = {
+          x: u.x + Math.min(u.w * 0.4, 60) + rand(-6, 6),
+          y: u.y + Math.min(u.h * 0.5, 22),
+        };
         yield* this.moveTo(c, a);
         c.press = 1;
         const p = { x: a.x - it.dx, y: a.y - it.dy };
@@ -2840,14 +3818,16 @@
           let v = c.y - p.y;
           if (guide.axis === "x" && Math.abs(h) < 9) {
             if (h !== 0 && it.dx !== 0) {
-              if (guide.flash < 0.5 && this.sfx) this.sfx.snap(this.scr(c).x, this.vp.vw);
+              if (guide.flash < 0.5 && this.sfx)
+                this.sfx.snap(this.scr(c).x, this.vp.vw);
               guide.flash = 1;
             }
             h = 0;
           }
           if (guide.axis === "y" && Math.abs(v) < 9) {
             if (v !== 0 && it.dy !== 0) {
-              if (guide.flash < 0.5 && this.sfx) this.sfx.snap(this.scr(c).x, this.vp.vw);
+              if (guide.flash < 0.5 && this.sfx)
+                this.sfx.snap(this.scr(c).x, this.vp.vw);
               guide.flash = 1;
             }
             v = 0;
@@ -2906,7 +3886,9 @@
         upd();
         const to = () => {
           const s = from();
-          return g.axis === "x" ? { x: g.pos, y: s.y + 40 } : { x: s.x + 30, y: g.pos };
+          return g.axis === "x"
+            ? { x: g.pos, y: s.y + 40 }
+            : { x: s.x + 30, y: g.pos };
         };
         yield* this.moveTo(c, to, { speed: 0.55, drag: true, onStep: upd });
         g.cur = g.pos;
@@ -2930,10 +3912,20 @@
       for (const s of cand) if (dd(s) < dd(src)) src = s;
       const sb = this.unionBounds(src.items);
       c.shape = "arrow";
-      const u = { x: sb.x + Math.min(sb.w * 0.45, 70) + rand(-8, 8), y: sb.y + Math.min(sb.h * 0.45, 30) + rand(-4, 4) };
+      const u = {
+        x: sb.x + Math.min(sb.w * 0.45, 70) + rand(-8, 8),
+        y: sb.y + Math.min(sb.h * 0.45, 30) + rand(-4, 4),
+      };
       yield* this.moveTo(c, u);
       yield* this.click(c);
-      c.ov = () => [{ t: "box", b: sb, handles: true, badge: `${Math.round(sb.w)} × ${Math.round(sb.h)}` }];
+      c.ov = () => [
+        {
+          t: "box",
+          b: sb,
+          handles: true,
+          badge: `${Math.round(sb.w)} × ${Math.round(sb.h)}`,
+        },
+      ];
       yield* this.wait(rand(0.15, 0.3));
       c.shape = "dup";
       yield* this.wait(0.12);
@@ -2989,7 +3981,14 @@
       c.shape = "arrow";
       c.ov = () => {
         const cb = this.unionBounds(dst.items);
-        return [{ t: "box", b: cb, handles: true, badge: `${Math.round(cb.w)} × ${Math.round(cb.h)}` }];
+        return [
+          {
+            t: "box",
+            b: cb,
+            handles: true,
+            badge: `${Math.round(cb.w)} × ${Math.round(cb.h)}`,
+          },
+        ];
       };
       yield* this.wait(0.35);
       for (const it of dst.items)
@@ -3006,12 +4005,24 @@
         const y = Math.max(a.y, b.y) + oy / 2;
         const [l, r] = a.x < b.x ? [a, b] : [b, a];
         const gap = r.x - (l.x + l.w);
-        if (gap > 0) return { t: "measure", a: { x: l.x + l.w, y }, b: { x: r.x, y }, label: String(Math.round(gap)) };
+        if (gap > 0)
+          return {
+            t: "measure",
+            a: { x: l.x + l.w, y },
+            b: { x: r.x, y },
+            label: String(Math.round(gap)),
+          };
       } else if (ox > 0) {
         const x = Math.max(a.x, b.x) + ox / 2;
         const [t, btm] = a.y < b.y ? [a, b] : [b, a];
         const gap = btm.y - (t.y + t.h);
-        if (gap > 0) return { t: "measure", a: { x, y: t.y + t.h }, b: { x, y: btm.y }, label: String(Math.round(gap)) };
+        if (gap > 0)
+          return {
+            t: "measure",
+            a: { x, y: t.y + t.h },
+            b: { x, y: btm.y },
+            label: String(Math.round(gap)),
+          };
       }
       return null;
     }
@@ -3019,7 +4030,10 @@
     *editText(c, it) {
       c.shape = "arrow";
       const b = this.bounds(it);
-      yield* this.moveTo(c, { x: b.x + Math.min(b.w * 0.5, 50) + rand(-5, 5), y: b.y + Math.min(it.lh, b.h) * 0.55 });
+      yield* this.moveTo(c, {
+        x: b.x + Math.min(b.w * 0.5, 50) + rand(-5, 5),
+        y: b.y + Math.min(it.lh, b.h) * 0.55,
+      });
       yield* this.click(c);
       yield* this.wait(0.08);
       yield* this.click(c);
@@ -3049,7 +4063,10 @@
     *restyle(c, it) {
       c.shape = "arrow";
       const b = this.bounds(it);
-      yield* this.moveTo(c, { x: b.x + Math.min(b.w * 0.5, 60) + rand(-6, 6), y: b.y + Math.min(b.h * 0.5, 30) + rand(-4, 4) });
+      yield* this.moveTo(c, {
+        x: b.x + Math.min(b.w * 0.5, 60) + rand(-6, 6),
+        y: b.y + Math.min(b.h * 0.5, 30) + rand(-4, 4),
+      });
       yield* this.click(c);
       c.ov = () => [this.selection(it)];
       yield* this.wait(rand(0.15, 0.3));
@@ -3074,7 +4091,8 @@
   const E2 = 40;
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
   let soundPref = true;
-  const SPK_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6v4h2.5l3.5 3V3L5 6z" fill="currentColor"/>';
+  const SPK_ICON =
+    '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6v4h2.5l3.5 3V3L5 6z" fill="currentColor"/>';
 
   class Sound {
     constructor() {
@@ -3141,7 +4159,10 @@
           const k = i / n;
           const a = 0.55 - 0.4 * k; // lowpass closes over time: warm tail
           lp += a * (Math.random() * 2 - 1 - lp);
-          d[i] = lp * Math.pow(1 - k, decay) * (i < sr * 0.012 ? i / (sr * 0.012) : 1);
+          d[i] =
+            lp *
+            Math.pow(1 - k, decay) *
+            (i < sr * 0.012 ? i / (sr * 0.012) : 1);
         }
       }
       return b;
@@ -3165,7 +4186,8 @@
     }
 
     resume() {
-      if (this.ctx && this.ctx.state === "suspended" && this.ctx.resume) this.ctx.resume().catch(() => {});
+      if (this.ctx && this.ctx.state === "suspended" && this.ctx.resume)
+        this.ctx.resume().catch(() => {});
     }
 
     get blocked() {
@@ -3173,11 +4195,16 @@
     }
 
     log(fn, args) {
-      if (Array.isArray(window.__swarmSfxLog)) window.__swarmSfxLog.push({ t: performance.now() / 1000, fn, args });
+      if (Array.isArray(window.__swarmSfxLog))
+        window.__swarmSfxLog.push({ t: performance.now() / 1000, fn, args });
     }
 
     ready() {
-      return this.ctx && this.on && (this.fakeNow != null || this.ctx.state === "running");
+      return (
+        this.ctx &&
+        this.on &&
+        (this.fakeNow != null || this.ctx.state === "running")
+      );
     }
 
     // next 16th-note on the grid (or 8th for slow, low events)
@@ -3290,8 +4317,22 @@
 
     // one mechanical key: a sharp click on top of a short "thock" (deeper for space)
     clack(when, pan, space, vel = 1) {
-      this.tick(when, pan, rand(3600, 5600), 2.2, rand(0.2, 0.3) * vel, rand(0.006, 0.011));
-      this.tick(when + rand(0.001, 0.005), pan, space ? rand(380, 560) : rand(850, 1500), 1.6, (space ? 0.26 : rand(0.13, 0.2)) * vel, space ? 0.065 : rand(0.025, 0.042));
+      this.tick(
+        when,
+        pan,
+        rand(3600, 5600),
+        2.2,
+        rand(0.2, 0.3) * vel,
+        rand(0.006, 0.011),
+      );
+      this.tick(
+        when + rand(0.001, 0.005),
+        pan,
+        space ? rand(380, 560) : rand(850, 1500),
+        1.6,
+        (space ? 0.26 : rand(0.13, 0.2)) * vel,
+        space ? 0.065 : rand(0.025, 0.042),
+      );
     }
 
     key(x, vw, id, n = 1, space = 0) {
@@ -3344,14 +4385,32 @@
       if (seen.length >= 1) return;
       seen.push(midi);
       this.slots.set(slot, seen);
-      if (this.slots.size > 64) this.slots.delete(this.slots.keys().next().value);
+      if (this.slots.size > 64)
+        this.slots.delete(this.slots.keys().next().value);
       const off = y < -40 || y > vh + 40 ? 0.45 : 1;
       const pan = this.pan(x, vw);
-      const vel = ({ rect: 0.55, image: 0.5, dup: 0.5, guide: 0.3, restyle: 0.34 }[kind] || 0.4) * 0.42;
+      const vel =
+        ({ rect: 0.55, image: 0.5, dup: 0.5, guide: 0.3, restyle: 0.34 }[
+          kind
+        ] || 0.4) * 0.42;
       const ring = oct <= 1 ? 3.6 : oct >= 4 ? 1.6 : 2.4;
       this.piano(midi, when, vel * off, pan, ring);
-      if (kind === "image") this.piano(midi + (PENTA[(deg + 2) % 5] - PENTA[deg] + 12) % 12, when + 0.04, vel * 0.6 * off, pan, ring);
-      if (kind === "dup") this.piano(E2 + 12 + (deg % 2 ? 7 : 0), when, 0.15 * off, pan * 0.5, 2.8);
+      if (kind === "image")
+        this.piano(
+          midi + ((PENTA[(deg + 2) % 5] - PENTA[deg] + 12) % 12),
+          when + 0.04,
+          vel * 0.6 * off,
+          pan,
+          ring,
+        );
+      if (kind === "dup")
+        this.piano(
+          E2 + 12 + (deg % 2 ? 7 : 0),
+          when,
+          0.15 * off,
+          pan * 0.5,
+          2.8,
+        );
     }
 
     // headings stepping up in size: a little rising run
@@ -3395,7 +4454,12 @@
       src.start(t);
       src.stop(t + 2.3);
       src.onended = () => g.disconnect();
-      for (const [m, d] of [[E2, 0], [E2 + 7, 0.08], [E2 + 12, 0.16]]) this.pad(m, t + 0.3 + d, 0.07, 2.6);
+      for (const [m, d] of [
+        [E2, 0],
+        [E2 + 7, 0.08],
+        [E2 + 12, 0.16],
+      ])
+        this.pad(m, t + 0.3 + d, 0.07, 2.6);
     }
 
     pad(midi, when, vel, len) {
@@ -3421,7 +4485,9 @@
       if (!this.ready()) return;
       const { when } = this.grid(4);
       const step = 60 / this.bpm / 4;
-      [E2 + 24, E2 + 28, E2 + 31, E2 + 36, E2 + 40].forEach((m, i) => this.piano(m, when + i * step, 0.2, -0.5 + i * 0.25, 2));
+      [E2 + 24, E2 + 28, E2 + 31, E2 + 36, E2 + 40].forEach((m, i) =>
+        this.piano(m, when + i * step, 0.2, -0.5 + i * 0.25, 2),
+      );
     }
 
     // the last chord rings: E major add9, strummed
@@ -3429,8 +4495,27 @@
       this.log("finale", []);
       if (!this.ready()) return;
       const { when } = this.grid(2);
-      const chord = [E2, E2 + 7, E2 + 12, E2 + 16, E2 + 19, E2 + 26, E2 + 28, E2 + 31, E2 + 36, E2 + 43];
-      chord.forEach((m, i) => this.piano(m, when + i * 0.035, 0.34 - i * 0.015, -0.6 + (i / chord.length) * 1.2, 5.5));
+      const chord = [
+        E2,
+        E2 + 7,
+        E2 + 12,
+        E2 + 16,
+        E2 + 19,
+        E2 + 26,
+        E2 + 28,
+        E2 + 31,
+        E2 + 36,
+        E2 + 43,
+      ];
+      chord.forEach((m, i) =>
+        this.piano(
+          m,
+          when + i * 0.035,
+          0.34 - i * 0.015,
+          -0.6 + (i / chord.length) * 1.2,
+          5.5,
+        ),
+      );
       this.pad(E2 + 12, when, 0.05, 5);
     }
 
@@ -3515,8 +4600,15 @@
       } catch (_) {
         return null;
       }
-      const g = lastShot && lastShot.src === src ? lastShot.at : this.env.geom();
-      return { img, sx: g.sx, sy: g.sy, scale: img.naturalWidth / innerWidth, valid: false };
+      const g =
+        lastShot && lastShot.src === src ? lastShot.at : this.env.geom();
+      return {
+        img,
+        sx: g.sx,
+        sy: g.sy,
+        scale: img.naturalWidth / innerWidth,
+        valid: false,
+      };
     }
 
     async run() {
@@ -3538,7 +4630,8 @@
       this.view.bg.classList.add("on");
       this.view.intro.classList.add("on");
       this.view.hud.classList.add("on");
-      const mark = (k) => (this.timing[k] = Math.round(performance.now() - this.t0));
+      const mark = (k) =>
+        (this.timing[k] = Math.round(performance.now() - this.t0));
       await sleep(520);
       await unhidePage();
       mark("blank");
@@ -3554,14 +4647,22 @@
       const shot = await shotP;
       if (shot) {
         const g = this.env.geom();
-        shot.valid = Math.abs(g.sx - shot.sx) < 1 && Math.abs(g.sy - shot.sy) < 1;
+        shot.valid =
+          Math.abs(g.sx - shot.sx) < 1 && Math.abs(g.sy - shot.sy) < 1;
       }
       let model;
       try {
         model = captureModel(this.env, shot);
       } catch (err) {
         console.error("[swarm-rebuild] capture failed", err);
-        model = { items: [], tasks: [], groups: [], guides: [], docW: 0, docH: 0 };
+        model = {
+          items: [],
+          tasks: [],
+          groups: [],
+          guides: [],
+          docW: 0,
+          docH: 0,
+        };
       }
       mark("capture");
       if (this.dead) return;
@@ -3597,56 +4698,101 @@
     bind() {
       const on = (t, ev, fn, o) => {
         t.addEventListener(ev, fn, o);
-        (this.unbinds || (this.unbinds = [])).push(() => t.removeEventListener(ev, fn, o));
+        (this.unbinds || (this.unbinds = [])).push(() =>
+          t.removeEventListener(ev, fn, o),
+        );
       };
       const scrollTarget = this.env.isRoot ? window : this.env.scroller;
-      on(scrollTarget, "scroll", () => {
-        if (!this.view.frozen) this.view.syncWorld();
-      }, { passive: true });
+      on(
+        scrollTarget,
+        "scroll",
+        () => {
+          if (!this.view.frozen) this.view.syncWorld();
+        },
+        { passive: true },
+      );
       on(window, "resize", () => this.view.measure());
-      on(window, "wheel", () => {
-        if (this.engine.ready) this.engine.start();
-      }, { passive: true });
-      on(window, "pointermove", (e) => {
-        this.engine.mouse = { x: e.clientX, y: e.clientY };
-        if (this.hudHidden && this.view.unhideBtn) {
-          // The strip overlaps where the toolbar was, so wait until the pointer has left it once:
-          // otherwise clicking Hide puts "Show controls" right back under the cursor.
-          const nearBottom = e.clientY >= window.innerHeight - 44;
-          if (!nearBottom) this.pillArmed = true;
-          this.view.unhideBtn.classList.toggle("visible", nearBottom && this.pillArmed);
-        }
-      }, { passive: true });
+      on(
+        window,
+        "wheel",
+        () => {
+          if (this.engine.ready) this.engine.start();
+        },
+        { passive: true },
+      );
+      on(
+        window,
+        "pointermove",
+        (e) => {
+          this.engine.mouse = { x: e.clientX, y: e.clientY };
+          if (this.hudHidden && this.view.unhideBtn) {
+            // The strip overlaps where the toolbar was, so wait until the pointer has left it once:
+            // otherwise clicking Hide puts "Show controls" right back under the cursor.
+            const nearBottom = e.clientY >= window.innerHeight - 44;
+            if (!nearBottom) this.pillArmed = true;
+            this.view.unhideBtn.classList.toggle(
+              "visible",
+              nearBottom && this.pillArmed,
+            );
+          }
+        },
+        { passive: true },
+      );
       on(document.documentElement, "pointerleave", () => {
         this.engine.mouse = null;
-        if (this.view.unhideBtn) this.view.unhideBtn.classList.remove("visible");
+        if (this.view.unhideBtn)
+          this.view.unhideBtn.classList.remove("visible");
       });
-      on(window, "keydown", (e) => {
-        if (e.key === "Escape") {
-          e.stopPropagation();
-          stop(false);
-        } else if ((e.key === "m" || e.key === "M") && !e.metaKey && !e.ctrlKey && !e.altKey) {
-          // ours while the swarm covers the page: don't also type into a field the page had focused
-          e.preventDefault();
-          e.stopPropagation();
-          if (!e.repeat) {
-            this.sfx.setOn(!this.sfx.on);
-            this.renderSoundBtn();
+      on(
+        window,
+        "keydown",
+        (e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            stop(false);
+          } else if (
+            (e.key === "m" || e.key === "M") &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.altKey
+          ) {
+            // ours while the swarm covers the page: don't also type into a field the page had focused
+            e.preventDefault();
+            e.stopPropagation();
+            if (!e.repeat) {
+              this.sfx.setOn(!this.sfx.on);
+              this.renderSoundBtn();
+            }
+          } else if (
+            (e.key === "h" || e.key === "H") &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.altKey
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!e.repeat) this.toggleHud(); // holding H mustn't flicker it
           }
-        } else if ((e.key === "h" || e.key === "H") && !e.metaKey && !e.ctrlKey && !e.altKey) {
-          e.preventDefault();
-          e.stopPropagation();
-          if (!e.repeat) this.toggleHud(); // holding H mustn't flicker it
-        }
-        this.unlockSound();
-      }, true);
+          this.unlockSound();
+        },
+        true,
+      );
       // browsers only let audio start after a click/keypress on the page
       on(window, "pointerdown", () => this.unlockSound(), true);
       if (!this.env.isRoot) {
-        on(this.view.host, "wheel", (e) => {
-          e.preventDefault();
-          this.env.scroller.scrollBy({ top: e.deltaY, left: e.deltaX, behavior: "instant" });
-        }, { passive: false });
+        on(
+          this.view.host,
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            this.env.scroller.scrollBy({
+              top: e.deltaY,
+              left: e.deltaX,
+              behavior: "instant",
+            });
+          },
+          { passive: false },
+        );
       }
       if (this.view.unhideBtn) {
         on(this.view.unhideBtn, "click", () => this.setHudHidden(false));
@@ -3691,7 +4837,8 @@
       b._k = key;
       b.classList.toggle("off", key === "off");
       b.classList.toggle("tap", tap);
-      const waves = '<path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/>';
+      const waves =
+        '<path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/>';
       const mute = '<path d="M11 6l4 4M15 6l-4 4"/>';
       b.innerHTML = `${SPK_ICON}${key === "off" ? mute : waves}</svg>${tap ? "<span>Tap for sound</span>" : ""}`;
       b.title = key === "off" ? "Sound off (M)" : "Sound on (M)";
@@ -3725,9 +4872,17 @@
         this.tourV = 0;
         return;
       }
-      const crew = Math.max(MIN_AGENTS, E.cursors.filter((c) => !c.leaving).length);
+      const crew = Math.max(
+        MIN_AGENTS,
+        E.cursors.filter((c) => !c.leaving).length,
+      );
       const backlog = E.backlog();
-      const target = backlog <= Math.max(4, crew * 0.6) ? 230 : backlog <= crew * 1.5 ? 80 : 0;
+      const target =
+        backlog <= Math.max(4, crew * 0.6)
+          ? 230
+          : backlog <= crew * 1.5
+            ? 80
+            : 0;
       this.tourV += (target - this.tourV) * Math.min(1, dt * 2.5);
       this.tourAcc += this.tourV * dt;
       if (this.tourAcc >= 1) {
@@ -3745,20 +4900,31 @@
       const total = E.tasks.length;
       const done = E.doneCount;
       if (this.complete) return;
-      if (!E.started) v.status.innerHTML = `<b>${E.cursors.length}</b> agents ready<span class="sep"></span>${total.toLocaleString()} layers`;
+      if (!E.started)
+        v.status.innerHTML = `<b>${E.cursors.length}</b> agents ready<span class="sep"></span>${total.toLocaleString()} layers`;
       else {
         const pend = E.tasks.length - done;
-        const below = E.tasks.some((t) => t.state === "wait" && t.layer === "world" && t.gate > E.frontier);
+        const below = E.tasks.some(
+          (t) =>
+            t.state === "wait" && t.layer === "world" && t.gate > E.frontier,
+        );
         v.status.innerHTML =
           `<b>${workers}</b> agents<span class="sep"></span><b>${done.toLocaleString()}</b> / ${total.toLocaleString()} layers` +
-          (below && pend && !this.tour && E.backlog() === 0 ? `<span class="sep"></span>scroll to keep building` : "");
+          (below && pend && !this.tour && E.backlog() === 0
+            ? `<span class="sep"></span>scroll to keep building`
+            : "");
       }
       v.barFill.style.width = total ? `${(done / total) * 100}%` : "0%";
       const busy = E.cursors.filter((c) => c.task).slice(-5);
       const key = busy.map((c) => c.id).join(",");
       if (key !== this._dots) {
         this._dots = key;
-        v.dots.innerHTML = busy.map((c) => `<i style="background:${c.color}" title="${c.name}">${c.name[0]}</i>`).join("");
+        v.dots.innerHTML = busy
+          .map(
+            (c) =>
+              `<i style="background:${c.color}" title="${c.name}">${c.name[0]}</i>`,
+          )
+          .join("");
       }
     }
 
@@ -3811,7 +4977,11 @@
         }, 450);
         setTimeout(finish, 1150);
       } else {
-        this.view.host.style.setProperty("transition", "opacity .25s ease", "important");
+        this.view.host.style.setProperty(
+          "transition",
+          "opacity .25s ease",
+          "important",
+        );
         this.view.host.style.setProperty("opacity", "0", "important");
         this.dead = true;
         cancelAnimationFrame(this.raf);
@@ -3827,7 +4997,12 @@
     if (!window.__swarmHidden) return;
     window.__swarmHidden = false;
     try {
-      if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.sendMessage) await chrome.runtime.sendMessage({ type: "swarm:unhide" });
+      if (
+        typeof chrome !== "undefined" &&
+        chrome.runtime &&
+        chrome.runtime.sendMessage
+      )
+        await chrome.runtime.sendMessage({ type: "swarm:unhide" });
     } catch (_) {}
     if (typeof window.__swarmUnhide === "function") {
       try {

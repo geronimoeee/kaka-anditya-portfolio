@@ -2,19 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-  <script>try{var t=localStorage.getItem("fx-theme");if(/^(cyan|orange|pink|mint|lavender)$/.test(t))document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-    <script>try{if(sessionStorage.getItem("fx-pt")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx-pt-in")}catch(e){}</script>
+    <script>
+      try {
+        var t = localStorage.getItem("fx-theme");
+        if (/^(cyan|orange|pink|mint|lavender)$/.test(t))
+          document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script>
+      try {
+        if (
+          sessionStorage.getItem("fx-pt") === "1" &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          document.documentElement.classList.add("fx-pt-in");
+      } catch (e) {}
+    </script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="description" content="Portfolio of Kaka Anditya Pambayung, a web and mobile developer and Informatics Engineering student at Universitas Pamulang." />
+    <meta
+      name="description"
+      content="Portfolio of Kaka Anditya Pambayung, a web and mobile developer and Informatics Engineering student at Universitas Pamulang."
+    />
     <meta name="theme-color" content="#111112" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://my-porto-kk.vercel.app/" />
     <meta property="og:title" content="Kaka Anditya Pambayung – Portfolio" />
-    <meta property="og:description" content="Web and mobile developer. Built RocketPrintz, a production and inventory system for a printing business." />
-    <meta property="og:image" content="https://my-porto-kk.vercel.app/assets/og-image.png" />
+    <meta
+      property="og:description"
+      content="Web and mobile developer. Built RocketPrintz, a production and inventory system for a printing business."
+    />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/og-image.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -31,7 +54,7 @@
     />
     <link rel="stylesheet" href="assets/style.css" />
     <link rel="stylesheet" href="assets/lando-fx.css" />
-</head>
+  </head>
 
   <body>
     <canvas id="aurora" aria-hidden="true"></canvas>
@@ -97,7 +120,11 @@
               <div><b>1</b><span>Certificate</span></div>
             </div>
           </div>
-          <div class="portrait" role="img" aria-label="Foto Kaka Anditya Pambayung">
+          <div
+            class="portrait"
+            role="img"
+            aria-label="Foto Kaka Anditya Pambayung"
+          >
             <div class="panel"></div>
             <img
               src="assets/foto-profil.png"
@@ -140,7 +167,8 @@
               </div>
               <h3>Web &amp; Mobile Apps</h3>
               <p>
-                Building web and Android apps from one codebase with Expo, React Native, and TypeScript.
+                Building web and Android apps from one codebase with Expo, React
+                Native, and TypeScript.
               </p>
               <div class="hc-tags">
                 <span class="tag">Expo</span>
@@ -171,7 +199,8 @@
               </div>
               <h3>Real-time Backend</h3>
               <p>
-                Authentication, role-based access, and real-time data with Firebase and Cloud Firestore.
+                Authentication, role-based access, and real-time data with
+                Firebase and Cloud Firestore.
               </p>
               <div class="hc-tags">
                 <span class="tag">Firebase</span>
@@ -204,7 +233,8 @@
               </div>
               <h3>Always Learning</h3>
               <p>
-                Growing my stack with Laravel, Flutter, and Docker, one project at a time.
+                Growing my stack with Laravel, Flutter, and Docker, one project
+                at a time.
               </p>
               <div class="hc-tags">
                 <span class="tag">Laravel</span>
@@ -232,16 +262,40 @@
         <div class="gc ab">
           <div class="ab-bio">
             <span class="mono ab-sub">// WHO I AM</span>
-            <h3>Informatics Engineering student building clean, usable applications.</h3>
-            <p>I'm <strong>Kaka Anditya Pambayung</strong>, a web and mobile developer based in South Tangerang, Indonesia. I'm a <strong>6th-semester Informatics Engineering student</strong> at <strong>Universitas Pamulang</strong>, where I build real world applications alongside my studies.</p>
-            <p>My latest project is RocketPrintz, a production and inventory management system for a printing business, built with Expo, TypeScript, and Firebase.</p>
+            <h3>
+              Informatics Engineering student building clean, usable
+              applications.
+            </h3>
+            <p>
+              I'm <strong>Kaka Anditya Pambayung</strong>, a web and mobile
+              developer based in South Tangerang, Indonesia. I'm a
+              <strong>6th-semester Informatics Engineering student</strong> at
+              <strong>Universitas Pamulang</strong>, where I build real world
+              applications alongside my studies.
+            </p>
+            <p>
+              My latest project is RocketPrintz, a production and inventory
+              management system for a printing business, built with Expo,
+              TypeScript, and Firebase.
+            </p>
             <div class="ab-meta">
-              <div><span class="mono">UNIVERSITY</span><b>Universitas Pamulang</b></div>
-              <div><span class="mono">PROGRAM</span><b>Informatics Eng. (S1)</b></div>
-              <div><span class="mono">MAIN FOCUS</span><b>Web &amp; Mobile</b></div>
-              <div><span class="mono">STATUS</span><b class="st-ok">● Open to Work</b></div>
+              <div>
+                <span class="mono">UNIVERSITY</span><b>Universitas Pamulang</b>
+              </div>
+              <div>
+                <span class="mono">PROGRAM</span><b>Informatics Eng. (S1)</b>
+              </div>
+              <div>
+                <span class="mono">MAIN FOCUS</span><b>Web &amp; Mobile</b>
+              </div>
+              <div>
+                <span class="mono">STATUS</span
+                ><b class="st-ok">● Open to Work</b>
+              </div>
             </div>
-            <div class="q">“I learn by building things that real people use.”</div>
+            <div class="q">
+              “I learn by building things that real people use.”
+            </div>
           </div>
 
           <div class="ab-journey">
@@ -255,8 +309,14 @@
                     <span class="chip mono tl-tag">BACHELOR'S DEGREE</span>
                   </div>
                   <b>Informatics Engineering (S1)</b>
-                  <span class="tl-org">Universitas Pamulang, South Tangerang</span>
-                  <p>Currently in the 6th semester of the Informatics Engineering undergraduate program, focusing on software and web &amp; mobile development.</p>
+                  <span class="tl-org"
+                    >Universitas Pamulang, South Tangerang</span
+                  >
+                  <p>
+                    Currently in the 6th semester of the Informatics Engineering
+                    undergraduate program, focusing on software and web &amp;
+                    mobile development.
+                  </p>
                 </div>
               </li>
               <li class="tl-item">
@@ -268,7 +328,12 @@
                   </div>
                   <b>Developer Intern (Kerja Praktik)</b>
                   <span class="tl-org">Rocket Printz</span>
-                  <p>Built RocketPrintz, a production management and raw material inventory system with order management, production planning, and role-based access for admins, supervisors, and operators.</p>
+                  <p>
+                    Built RocketPrintz, a production management and raw material
+                    inventory system with order management, production planning,
+                    and role-based access for admins, supervisors, and
+                    operators.
+                  </p>
                 </div>
               </li>
             </ul>
@@ -355,12 +420,23 @@
           </p>
           <div class="em">
             <span>kakapambayungajah@gmail.com</span
-            ><button class="btn r" id="copy">COPY EMAIL</button><a class="btn" href="https://github.com/Kakaaaaaaa1" target="_blank" rel="noopener">GITHUB ↗</a><a class="btn" href="https://wa.me/6283845756294" target="_blank" rel="noopener">WHATSAPP ↗</a>
+            ><button class="btn r" id="copy">COPY EMAIL</button
+            ><a
+              class="btn"
+              href="https://github.com/Kakaaaaaaa1"
+              target="_blank"
+              rel="noopener"
+              >GITHUB ↗</a
+            ><a
+              class="btn"
+              href="https://wa.me/6283845756294"
+              target="_blank"
+              rel="noopener"
+              >WHATSAPP ↗</a
+            >
           </div>
           <div class="fm">
-            <span
-              >© 2026 Kaka Anditya Pambayung. All rights reserved.</span
-            >
+            <span>© 2026 Kaka Anditya Pambayung. All rights reserved.</span>
           </div>
         </div>
       </section>

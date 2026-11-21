@@ -1,123 +1,264 @@
 /* lando-fx.css — motion patterns studied from landonorris.com, re-implemented from scratch (no assets copied). */
 
 /* 1. Oval reveal: wrapper clips, inner element slides */
-.fx-clip { display: block; }
-.fx-clip.fx-inline { display: inline-block; }
-.fx-clip > * { will-change: transform; }
-html.fx-on .fx-clip:not(.fx-done) { clip-path: ellipse(20% 0% at 50% 100%); }
-html.fx-on .fx-clip:not(.fx-done) > * { transform: translateY(40%); }
+.fx-clip {
+  display: block;
+}
+.fx-clip.fx-inline {
+  display: inline-block;
+}
+.fx-clip > * {
+  will-change: transform;
+}
+html.fx-on .fx-clip:not(.fx-done) {
+  clip-path: ellipse(20% 0% at 50% 100%);
+}
+html.fx-on .fx-clip:not(.fx-done) > * {
+  transform: translateY(40%);
+}
 
 /* 2. Char roll on hover */
-.fx-roll { display: inline-flex; overflow: hidden; vertical-align: bottom; }
-.fx-roll .fx-ch { display: inline-block; position: relative; white-space: pre; will-change: transform; }
+.fx-roll {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.fx-roll .fx-ch {
+  display: inline-block;
+  position: relative;
+  white-space: pre;
+  will-change: transform;
+}
 .fx-roll .fx-ch::after {
   content: attr(data-c);
-  position: absolute; left: 0; top: 100%;
+  position: absolute;
+  left: 0;
+  top: 100%;
   white-space: pre;
 }
 
 /* 3. Scroll-reactive marquee */
 .fx-marquee {
-  position: relative; overflow: hidden;
+  position: relative;
+  overflow: hidden;
   border-block: 1px solid var(--line);
-  padding: 18px 0; margin: 0;
-  background: rgba(255, 255, 255, .015);
+  padding: 18px 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.015);
   user-select: none;
 }
-.fx-marquee-track { display: flex; width: max-content; will-change: transform; }
-.fx-marquee-set { display: flex; flex-shrink: 0; align-items: center; }
+.fx-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.fx-marquee-set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
 .fx-marquee-set span {
   font: 400 clamp(36px, 6vw, 84px)/1 var(--bb);
-  letter-spacing: .02em; text-transform: uppercase;
-  color: transparent; -webkit-text-stroke: 1px var(--line2);
-  padding: 0 .35em; white-space: nowrap;
-  transition: color .4s, -webkit-text-stroke-color .4s;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line2);
+  padding: 0 0.35em;
+  white-space: nowrap;
+  transition:
+    color 0.4s,
+    -webkit-text-stroke-color 0.4s;
 }
-.fx-marquee-set span:nth-child(3n) { color: var(--red); -webkit-text-stroke: 0; }
+.fx-marquee-set span:nth-child(3n) {
+  color: var(--red);
+  -webkit-text-stroke: 0;
+}
 .fx-marquee-set i {
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--red); flex-shrink: 0; opacity: .7;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+  opacity: 0.7;
 }
 
 /* 4. Highlight bar wipe on <strong> inside hero copy (bar node injected by JS) */
-.fx-hl { position: relative; display: inline-block; }
-.fx-hl > span { position: relative; z-index: 1; }
+.fx-hl {
+  position: relative;
+  display: inline-block;
+}
+.fx-hl > span {
+  position: relative;
+  z-index: 1;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html.fx-on .fx-clip:not(.fx-done) { clip-path: none; }
-  html.fx-on .fx-clip:not(.fx-done) > * { transform: none; }
-  .fx-marquee-track { transform: none !important; }
+  html.fx-on .fx-clip:not(.fx-done) {
+    clip-path: none;
+  }
+  html.fx-on .fx-clip:not(.fx-done) > * {
+    transform: none;
+  }
+  .fx-marquee-track {
+    transform: none !important;
+  }
 }
 
 /* 5/6/7: image wipe overlay + cursor trail */
-.bi { position: relative; }
+.bi {
+  position: relative;
+}
 .fx-wipe {
-  position: absolute; inset: 0; z-index: 2;
-  background: var(--red); pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--red);
+  pointer-events: none;
   transform: scaleY(0);
 }
 .fx-trail {
-  position: fixed; inset: 0; z-index: 60;
-  pointer-events: none; mix-blend-mode: screen;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
-@media (prefers-reduced-motion: reduce) { .fx-trail, .fx-wipe { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-trail,
+  .fx-wipe {
+    display: none;
+  }
+}
 
 /* certificate modal: credential link */
 .mdl {
-  display: inline-block; margin: 12px 0 0;
-  font: 700 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
-  color: #000; background: var(--red); padding: 10px 14px; border-radius: 999px;
+  display: inline-block;
+  margin: 12px 0 0;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--red);
+  padding: 10px 14px;
+  border-radius: 999px;
   text-decoration: none;
 }
-.mdl:hover { background: var(--red-d); }
-.mdl[hidden] { display: none; }
+.mdl:hover {
+  background: var(--red-d);
+}
+.mdl[hidden] {
+  display: none;
+}
 
 /* project filter bar is hidden while there is a single project */
-.tabs[hidden] { display: none; }
+.tabs[hidden] {
+  display: none;
+}
 
 /* 8. photo wipe sits above the photo (z2) and below the badge (z5) */
-.fx-wipe-p { z-index: 3; }
+.fx-wipe-p {
+  z-index: 3;
+}
 
 /* 9. card tilt: beats .gc:hover's translateY so the tilt stays smooth */
-html .fx-tilt, html .fx-tilt:hover {
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px);
-  transition: transform .12s ease-out, border-color .3s, box-shadow .3s;
+html .fx-tilt,
+html .fx-tilt:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) translateY(-2px);
+  transition:
+    transform 0.12s ease-out,
+    border-color 0.3s,
+    box-shadow 0.3s;
   will-change: transform;
 }
 
 /* 10. scroll progress bar */
 .fx-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 400;
-  background: var(--red); transform: scaleX(0); transform-origin: left center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 400;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
   pointer-events: none;
 }
 
 /* 11. oval page transition overlay */
-.fx-pt { position: fixed; inset: 0; z-index: 9999; background: var(--red); pointer-events: none; }
-html.fx-pt-in::before { content: ""; position: fixed; inset: 0; z-index: 9999; background: var(--red); }
-@media (prefers-reduced-motion: reduce) { .fx-pt { display: none; } }
+.fx-pt {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--red);
+  pointer-events: none;
+}
+html.fx-pt-in::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--red);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-pt {
+    display: none;
+  }
+}
 
 /* hero: "Hello, I'm" stays on its own line, the name sits below it */
-.hero .hl > .fx-clip { display: table; }
-.hero .hl > br { display: none; }
+.hero .hl > .fx-clip {
+  display: table;
+}
+.hero .hl > br {
+  display: none;
+}
 
 /* narrow screens: keep "CONTACT →" on one line and give the long name room */
-.cta { white-space: nowrap; }
+.cta {
+  white-space: nowrap;
+}
 @media (max-width: 420px) {
-  .brand { font-size: 16px; gap: 7px; }
-  .nav { gap: 8px; }
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .nav {
+    gap: 8px;
+  }
 }
 
 /* 12. cursor ring */
 .fx-ring {
-  position: fixed; left: 0; top: 0; width: 34px; height: 34px;
-  border: 1.5px solid var(--red); border-radius: 50%;
-  pointer-events: none; z-index: 9998; opacity: 0;
-  transition: opacity .25s, width .25s, height .25s, background-color .25s;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    width 0.25s,
+    height 0.25s,
+    background-color 0.25s;
 }
-.fx-ring.on { opacity: .85; }
-.fx-ring.big { width: 62px; height: 62px; background: rgba(var(--ac), .12); }
-.fx-ring.down { width: 24px; height: 24px; }
+.fx-ring.on {
+  opacity: 0.85;
+}
+.fx-ring.big {
+  width: 62px;
+  height: 62px;
+  background: rgba(var(--ac), 0.12);
+}
+.fx-ring.down {
+  width: 24px;
+  height: 24px;
+}
 
 /* 13. nav: animated underline on hover, lime + underline for the section you are in */
 html .nl a {
@@ -126,48 +267,151 @@ html .nl a {
   background-position: 13px calc(100% - 5px);
   background-size: 0 2px;
 }
-html .nl a:hover { background-size: calc(100% - 26px) 2px; }
-html .nl a[aria-current="true"] { color: var(--red); background-size: calc(100% - 26px) 2px; }
+html .nl a:hover {
+  background-size: calc(100% - 26px) 2px;
+}
+html .nl a[aria-current="true"] {
+  color: var(--red);
+  background-size: calc(100% - 26px) 2px;
+}
 
 /* 14. press feedback (the individual scale property composes with the magnetic translate) */
-.btn:active, .cta:active, .lang-btn:active, .tab:active { scale: .95; }
+.btn:active,
+.cta:active,
+.lang-btn:active,
+.tab:active {
+  scale: 0.95;
+}
 
 /* ===== themes: lime is the default in style.css :root; each block overrides accent + card tint ===== */
-html[data-theme="cyan"]     { --red: #00e5ff; --red-d: #00b8cc; --ac: 0, 229, 255;   --surf: #121a1d; --card: rgba(24, 40, 46, .78); }
-html[data-theme="orange"]   { --red: #ff6b00; --red-d: #d95a00; --ac: 255, 107, 0;   --surf: #1d1812; --card: rgba(46, 36, 26, .78); }
-html[data-theme="pink"]     { --red: #ff3d81; --red-d: #d9326d; --ac: 255, 61, 129;  --surf: #1d1217; --card: rgba(46, 26, 36, .78); }
-html[data-theme="mint"]     { --red: #3ddc97; --red-d: #2fb87d; --ac: 61, 220, 151;  --surf: #121d18; --card: rgba(24, 46, 36, .78); }
-html[data-theme="lavender"] { --red: #b69cff; --red-d: #957bdb; --ac: 182, 156, 255; --surf: #17141f; --card: rgba(36, 30, 52, .78); }
+html[data-theme="cyan"] {
+  --red: #00e5ff;
+  --red-d: #00b8cc;
+  --ac: 0, 229, 255;
+  --surf: #121a1d;
+  --card: rgba(24, 40, 46, 0.78);
+}
+html[data-theme="orange"] {
+  --red: #ff6b00;
+  --red-d: #d95a00;
+  --ac: 255, 107, 0;
+  --surf: #1d1812;
+  --card: rgba(46, 36, 26, 0.78);
+}
+html[data-theme="pink"] {
+  --red: #ff3d81;
+  --red-d: #d9326d;
+  --ac: 255, 61, 129;
+  --surf: #1d1217;
+  --card: rgba(46, 26, 36, 0.78);
+}
+html[data-theme="mint"] {
+  --red: #3ddc97;
+  --red-d: #2fb87d;
+  --ac: 61, 220, 151;
+  --surf: #121d18;
+  --card: rgba(24, 46, 36, 0.78);
+}
+html[data-theme="lavender"] {
+  --red: #b69cff;
+  --red-d: #957bdb;
+  --ac: 182, 156, 255;
+  --surf: #17141f;
+  --card: rgba(36, 30, 52, 0.78);
+}
 
 /* theme picker: a single circle that expands into the color choices */
 .fx-themes {
-  position: fixed; left: 16px; bottom: 16px; z-index: 300;
-  display: flex; align-items: center; padding: 5px;
-  background: rgba(10, 10, 10, .85); border: 1px solid var(--line2); border-radius: 999px;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .fx-theme-toggle {
-  flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
-  background: var(--sw, var(--red)); border: 2px solid #111112;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--sw, var(--red));
+  border: 2px solid #111112;
   box-shadow: 0 0 0 2px var(--sw, var(--red));
-  transition: transform .2s, box-shadow .2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
-.fx-theme-toggle:hover { transform: scale(1.1); }
-.fx-themes.open .fx-theme-toggle { box-shadow: 0 0 0 2px var(--line2); }
+.fx-theme-toggle:hover {
+  transform: scale(1.1);
+}
+.fx-themes.open .fx-theme-toggle {
+  box-shadow: 0 0 0 2px var(--line2);
+}
 .fx-theme-list {
-  display: flex; align-items: center; gap: 8px;
-  max-width: 0; margin-left: 0; padding: 6px 0; opacity: 0; overflow: hidden; visibility: hidden;
-  transition: max-width .35s cubic-bezier(.215, .61, .355, 1), margin-left .35s cubic-bezier(.215, .61, .355, 1), padding .35s cubic-bezier(.215, .61, .355, 1), opacity .25s, visibility 0s .35s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 0;
+  margin-left: 0;
+  padding: 6px 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    max-width 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    margin-left 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    padding 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    opacity 0.25s,
+    visibility 0s 0.35s;
 }
 .fx-themes.open .fx-theme-list {
-  max-width: 240px; margin-left: 4px; padding: 6px 8px; opacity: 1; visibility: visible;
-  transition: max-width .35s cubic-bezier(.215, .61, .355, 1), margin-left .35s cubic-bezier(.215, .61, .355, 1), padding .35s cubic-bezier(.215, .61, .355, 1), opacity .25s .08s, visibility 0s;
+  max-width: 240px;
+  margin-left: 4px;
+  padding: 6px 8px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    max-width 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    margin-left 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    padding 0.35s cubic-bezier(0.215, 0.61, 0.355, 1),
+    opacity 0.25s 0.08s,
+    visibility 0s;
 }
 .fx-swatch {
-  flex: none; width: 18px; height: 18px; padding: 0; border-radius: 50%; cursor: pointer;
-  background: var(--sw); border: 2px solid transparent;
-  transition: transform .15s, box-shadow .15s;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--sw);
+  border: 2px solid transparent;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
-.fx-swatch:hover { transform: scale(1.2); }
-.fx-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #111112, 0 0 0 4px var(--sw); }
-@media (max-width: 420px) { .fx-themes { left: 10px; bottom: 10px; } .fx-theme-list { gap: 6px; } }
+.fx-swatch:hover {
+  transform: scale(1.2);
+}
+.fx-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #111112,
+    0 0 0 4px var(--sw);
+}
+@media (max-width: 420px) {
+  .fx-themes {
+    left: 10px;
+    bottom: 10px;
+  }
+  .fx-theme-list {
+    gap: 6px;
+  }
+}

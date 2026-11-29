@@ -169,7 +169,7 @@ var PROJ = [
     d_id: "Sistem manajemen produksi dan persediaan bahan baku untuk usaha percetakan, dengan manajemen order, planning produksi, dan akses berbasis peran untuk admin, supervisor, dan operator.",
     t: ["Expo", "TypeScript", "Firebase"],
     y: "2026",
-    img: "assets/projects/rocketprintz/rocketprintz2.png",
+    img: "assets/img/projects/rocketprintz/rocketprintz2.png",
   },
   {
     c: "mobile",
@@ -178,7 +178,7 @@ var PROJ = [
     d_id: "Aplikasi Android yang mengubah setiap barang koleksi menjadi kartu dengan tingkat kelangkaan, dilengkapi label QR yang bisa dicetak, pencatatan peminjaman, statistik pengeluaran, dan wishlist.",
     t: ["Java", "Android", "SQLite"],
     y: "2026",
-    img: "assets/projects/kurasi/kurasi1.png",
+    img: "assets/img/projects/kurasi/kurasi1.png",
   },
 ];
 
@@ -188,7 +188,7 @@ var CERT = [
     o: "IMPHNEN Community, Banten",
     y: "2026",
     k: "community",
-    img: "assets/certs/imphnen.png",
+    img: "assets/img/certs/imphnen.png",
     url: "https://imphnen.dev/sertifikat/pmbyungs",
   },
 ];

@@ -122,17 +122,17 @@
   function loadEngine() {
     return new Promise(function (resolve, reject) {
       if (window[KEY]) return resolve(window[KEY]);
-      // Engine is loaded from assets/swarm.js. That file is NOT bundled here:
+      // Engine is loaded from assets/js/swarm.js. That file is NOT bundled here:
       // upstream has no license, so add it only with the author's permission.
       // If the file is missing the site simply runs without the intro.
       var s = document.createElement("script");
-      s.src = "assets/swarm.js";
+      s.src = "assets/js/swarm.js";
       s.onload = function () {
         if (window[KEY]) resolve(window[KEY]);
         else reject(new Error("swarm engine did not register"));
       };
       s.onerror = function () {
-        reject(new Error("assets/swarm.js not found"));
+        reject(new Error("assets/js/swarm.js not found"));
       };
       document.head.appendChild(s);
     });

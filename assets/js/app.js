@@ -84,7 +84,7 @@ function renderProjects() {
       "'>" +
       "<div class='bi'><img src='" +
       (p.img ||
-        "assets/projects/" +
+        "assets/img/projects/" +
           p.n.toLowerCase().replace(/[^a-z0-9]+/g, "-") +
           "/cover.jpg") +
       "' alt='" +

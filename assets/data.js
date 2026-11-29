@@ -171,6 +171,15 @@ var PROJ = [
     y: "2026",
     img: "assets/projects/rocketprintz/rocketprintz2.png",
   },
+  {
+    c: "mobile",
+    n: "Kurasi",
+    d: "An Android app that turns every item in a personal collection into a collectible card with a rarity tier, with printable QR labels, loan tracking, spending statistics, and a wishlist.",
+    d_id: "Aplikasi Android yang mengubah setiap barang koleksi menjadi kartu dengan tingkat kelangkaan, dilengkapi label QR yang bisa dicetak, pencatatan peminjaman, statistik pengeluaran, dan wishlist.",
+    t: ["Java", "Android", "SQLite"],
+    y: "2026",
+    img: "assets/projects/kurasi/kurasi1.png",
+  },
 ];
 
 var CERT = [

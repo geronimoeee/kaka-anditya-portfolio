@@ -50,7 +50,7 @@
   // Three modes:
   //   "off"    ?swarm=off     never boot
   //   "once"   ?swarm=once    boot once per browser session
-  //   "always" ?swarm=1|on    boot on every load, ignore reduced motion
+  //   "always" ?swarm=1|on    boot on evaery load, ignore reduced motion
   //   default                 every load (opts.oncePerSession = false)
   function mode() {
     var v = q("swarm");

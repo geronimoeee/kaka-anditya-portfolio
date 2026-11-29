@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        var t = localStorage.getItem("fx-theme");
+        if (/^(cyan|orange|pink|mint|lavender)$/.test(t))
+          document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script>
+      try {
+        if (
+          sessionStorage.getItem("fx-pt") === "1" &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          document.documentElement.classList.add("fx-pt-in");
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111112" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Kurasi – Kaka Anditya Pambayung" />
+    <meta
+      property="og:description"
+      content="An Android collection app that turns every item into a collectible card, with QR labels, loan tracking, and spending statistics. Built with Java and SQLite."
+    />
+    <meta
+      property="og:image"
+      content="https://my-porto-kk.vercel.app/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Kurasi – Kaka Anditya Pambayung</title>
+    <meta
+      name="description"
+      content="Kurasi: an Android app for managing personal collections as collectible cards with rarity tiers, QR labels, loan tracking, statistics, and a wishlist, built with Java and SQLite."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/lando-fx.css" />
+    <style>
+      /* "Technologies Used" tiles */
+      .tk {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 22px 26px;
+        margin-top: 6px;
+      }
+      .tk > div {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .tk i {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--red);
+        color: #000;
+        font: 800 12px var(--mono);
+        font-style: normal;
+      }
+      .tk b {
+        display: block;
+        font: 700 15px var(--sans);
+        color: var(--tx);
+        margin-bottom: 4px;
+      }
+      .tk p {
+        color: var(--mu);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .ds .lk {
+        color: var(--red);
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="aurora" aria-hidden="true"></canvas>
+    <header class="dock">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html#hero" aria-label="Home"
+          ><i>KA</i>Kaka Anditya Pambayung</a
+        >
+        <div class="nl">
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#certs">Certifications</a>
+        </div>
+        <div class="dr">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">
+              EN
+            </button>
+            <button type="button" class="lang-btn" data-lang="id">ID</button>
+          </div>
+          <a class="cta" href="../index.html#contact">CONTACT →</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section id="detail" style="display: block">
+        <a
+          class="back mono"
+          href="../index.html#projects"
+          data-id="← KEMBALI KE PROJECT"
+          >← BACK TO PROJECTS</a
+        >
+        <div class="sh">
+          <div class="chip mono" data-id="APLIKASI MOBILE">MOBILE APP</div>
+          <h2>Kurasi</h2>
+          <p
+            data-id="Aplikasi Android untuk mengelola koleksi pribadi. Setiap barang menjadi kartu koleksi dengan tingkat kelangkaan, label QR, catatan peminjaman, dan statistik pengeluaran."
+          >
+            An Android app for managing a personal collection. Every item
+            becomes a collectible card with a rarity tier, a QR label, a loan
+            history, and spending statistics.
+          </p>
+        </div>
+
+        <div class="gal gc">
+          <div class="gs">
+            <img id="gim" alt="Kurasi preview" /><span
+              class="gn"
+              id="gnn"
+            ></span
+            ><button class="ga l" aria-label="Previous image">‹</button
+            ><button class="ga r" aria-label="Next image">›</button>
+          </div>
+          <div class="th">
+            <button aria-label="Image 1">
+              <img
+                alt=""
+                data-label="Kurasi – Binder"
+                src="../assets/projects/kurasi/kurasi1.png"
+              />
+            </button>
+            <button aria-label="Image 2">
+              <img
+                alt=""
+                data-label="Kurasi – Collectible card"
+                src="../assets/projects/kurasi/kurasi2.png"
+              />
+            </button>
+            <button aria-label="Image 3">
+              <img
+                alt=""
+                data-label="Kurasi – Item form"
+                src="../assets/projects/kurasi/kurasi3.png"
+              />
+            </button>
+            <button aria-label="Image 4">
+              <img
+                alt=""
+                data-label="Kurasi – QR label"
+                src="../assets/projects/kurasi/kurasi4.png"
+              />
+            </button>
+            <button aria-label="Image 5">
+              <img
+                alt=""
+                data-label="Kurasi – Statistics"
+                src="../assets/projects/kurasi/kurasi5.png"
+              />
+            </button>
+            <button aria-label="Image 6">
+              <img
+                alt=""
+                data-label="Kurasi – Wishlist"
+                src="../assets/projects/kurasi/kurasi6.png"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div class="dg">
+          <div class="dm">
+            <section>
+              <span class="mono">01 // OVERVIEW</span>
+              <h3 data-id="Konteks Project">Project Context</h3>
+              <p
+                data-id="Kurasi dibuat sebagai proyek akhir mata kuliah Mobile Programming. Aplikasi ini membantu kolektor mencatat apa saja yang mereka punya, dari sneakers, buku, tanaman, vinyl, sampai kamera analog. Selain template bawaan, pengguna bisa membuat koleksi sendiri dan menentukan detail apa yang dicatat untuk tiap barang."
+              >
+                Kurasi was built as the final project for a Mobile Programming
+                course. It helps collectors keep track of what they own, from
+                sneakers, books, plants, and vinyl records to analog cameras.
+                Besides the built-in templates, users can create their own
+                collections and decide which details are recorded for each item.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">02 // ENGINEERING</span>
+              <h3 data-id="Arsitektur &amp; Implementasi">
+                Architecture &amp; Implementation
+              </h3>
+              <p
+                data-id="Aplikasi dibuat native untuk Android dengan Java dan XML, mendukung Android 7.0 ke atas. Data disimpan di perangkat memakai SQLite, termasuk migrasi skema supaya data lama tetap aman saat aplikasi diperbarui. Kartu koleksi, kartu statistik, dan dock navigasi digambar sendiri dengan Canvas."
+              >
+                The app is native Android written in Java and XML, supporting
+                Android 7.0 and above. Data is stored on the device with SQLite,
+                including schema migrations so existing data survives updates.
+                The collectible cards, the statistics share image, and the
+                navigation dock are custom drawn with Canvas.
+              </p>
+              <p
+                data-id="Skor kelangkaan dihitung dari nilai barang, kondisi, dan usia kepemilikan, lalu dipetakan ke tingkat Common, Rare, Epic, atau Legendary. Pengguna juga bisa menentukan tingkatnya sendiri. Rumus ini diuji dengan unit test."
+              >
+                A rarity score is calculated from the item's value, condition,
+                and ownership age, then mapped to a Common, Rare, Epic, or
+                Legendary tier. Users can also set the tier themselves. The
+                formula is covered by unit tests.
+              </p>
+              <p
+                data-id="Aplikasi bekerja tanpa server. Internet hanya dipakai untuk mengecek pembaruan: aplikasi membaca GitHub Releases, mengunduh APK terbaru, lalu menyerahkannya ke pemasang Android."
+              >
+                The app works without a server. The internet is only used for
+                updates: the app reads GitHub Releases, downloads the latest
+                APK, and hands it to the Android installer.
+              </p>
+            </section>
+
+            <section>
+              <span class="mono">03 // FEATURES</span>
+              <h3 data-id="Fitur Utama">Key Technical Features</h3>
+              <div class="fg">
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Kartu koleksi dengan tingkat kelangkaan dan koleksi yang bisa dirancang sendiri"
+                    >Collectible cards with rarity tiers and fully custom
+                    collections</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Label QR yang bisa dicetak atau dibagikan sebagai PDF"
+                    >QR labels that can be printed or shared as PDF</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Scan QR untuk membuka kartu atau mencatat peminjaman, lengkap dengan riwayat dan jatuh tempo"
+                    >Scan a QR code to open a card or record a loan, with
+                    history and due dates</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Statistik pengeluaran, batas bulanan, hasil penjualan, dan wishlist dengan target harga"
+                    >Spending statistics, monthly limit, sales results, and a
+                    wishlist with target prices</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Pengingat jatuh tempo dan garansi, widget layar utama, serta pencapaian kolektor"
+                    >Due date and warranty reminders, a home screen widget, and
+                    collector achievements</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Kunci PIN atau biometrik, mode gelap, cadangan ZIP beserta foto, dan ekspor CSV"
+                    >PIN or biometric lock, dark mode, ZIP backups with photos,
+                    and CSV export</span
+                  >
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <span class="mono">04 // TECH STACK</span>
+              <h3 data-id="Teknologi yang Digunakan">Technologies Used</h3>
+              <div class="tk">
+                <div>
+                  <i>JV</i>
+                  <div>
+                    <b>Java &amp; Android XML</b>
+                    <p
+                      data-id="Aplikasi native dengan tampilan buatan sendiri yang digambar memakai Canvas."
+                    >
+                      Native app with custom views drawn on Canvas.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>DB</i>
+                  <div>
+                    <b>SQLite</b>
+                    <p
+                      data-id="Basis data lokal berelasi dengan migrasi skema antar versi."
+                    >
+                      Local relational database with schema migrations between
+                      versions.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>QR</i>
+                  <div>
+                    <b>ZXing</b>
+                    <p
+                      data-id="Membuat label QR dan memindainya dengan kamera."
+                    >
+                      Generates QR labels and scans them with the camera.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <i>JP</i>
+                  <div>
+                    <b>Android Jetpack</b>
+                    <p
+                      data-id="WorkManager untuk pengingat harian, BiometricPrompt untuk kunci aplikasi, dan ViewPager2 untuk navigasi geser."
+                    >
+                      WorkManager for daily reminders, BiometricPrompt for the
+                      app lock, and ViewPager2 for swipe navigation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="gc ds">
+            <h4 data-id="DETAIL PROJECT">PROJECT DETAILS</h4>
+            <dl>
+              <div>
+                <dt data-id="KATEGORI">CATEGORY</dt>
+                <dd data-id="APLIKASI MOBILE">MOBILE APP</dd>
+              </div>
+              <div>
+                <dt data-id="TAHUN">DATE</dt>
+                <dd>2026</dd>
+              </div>
+              <div>
+                <dt data-id="PERAN">ROLE</dt>
+                <dd data-id="Pengembang Android">Android Developer</dd>
+              </div>
+              <div>
+                <dt data-id="KONTEKS">CONTEXT</dt>
+                <dd data-id="Proyek akhir Mobile Programming">
+                  Mobile Programming final project
+                </dd>
+              </div>
+              <div>
+                <dt data-id="TAUTAN">LINKS</dt>
+                <dd>
+                  <a
+                    class="lk"
+                    href="https://github.com/Kakaaaaaaa1/kurasi/releases/latest"
+                    target="_blank"
+                    rel="noopener"
+                    data-id="Unduh APK"
+                    >Download APK</a
+                  ><br />
+                  <a
+                    class="lk"
+                    href="https://github.com/Kakaaaaaaa1/kurasi"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                  >
+                </dd>
+              </div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">Android</span
+              ><span class="tag">SQLite</span><span class="tag">ZXing</span>
+            </div>
+          </aside>
+        </div>
+
+        <a class="nx gc" href="../index.html#projects">
+          <div>
+            <span class="mono" data-id="KEMBALI">BACK TO</span>
+            <h3 data-id="SEMUA PROJECT">ALL PROJECTS</h3>
+            <p data-id="Lihat project lain di portfolio ini.">
+              See the other projects in this portfolio.
+            </p>
+          </div>
+          <b aria-hidden="true">→</b>
+        </a>
+      </section>
+    </main>
+    <script src="../assets/lando-fx.js"></script>
+    <script src="../assets/detail.js"></script>
+  </body>
+</html>

@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script>
       try {
         var t = localStorage.getItem("fx-theme");
@@ -32,7 +39,7 @@
     <meta property="og:title" content="Kaka Anditya Pambayung – Portfolio" />
     <meta
       property="og:description"
-      content="Web and mobile developer. Built RocketPrintz, a production and inventory system for a printing business."
+      content="Web and mobile developer. Built Kurasi, an Android collection app, and RocketPrintz, a production and inventory system for a printing business."
     />
     <meta
       property="og:image"
@@ -42,6 +49,27 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Kaka Anditya Pambayung – Portofolio</title>
+    <link rel="canonical" href="https://my-porto-kk.vercel.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kaka Anditya Pambayung",
+        "url": "https://my-porto-kk.vercel.app/",
+        "image": "https://my-porto-kk.vercel.app/assets/img/foto-profil.webp",
+        "jobTitle": "Web and Mobile Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "South Tangerang",
+          "addressCountry": "ID"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Pamulang"
+        },
+        "sameAs": ["https://github.com/geronimoeee"]
+      }
+    </script>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d2ff00'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='black' font-family='Impact'%3EK%3C/text%3E%3C/svg%3E"
@@ -54,6 +82,9 @@
     />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="assets/css/features.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
   </head>
 
   <body>
@@ -127,8 +158,10 @@
           >
             <div class="panel"></div>
             <img
-              src="assets/img/foto-profil.png"
+              src="assets/img/foto-profil.webp"
               alt="Foto Kaka Anditya Pambayung"
+              width="800"
+              height="1000"
               style="
                 position: relative;
                 z-index: 2;
@@ -274,9 +307,11 @@
               applications alongside my studies.
             </p>
             <p>
-              My latest project is RocketPrintz, a production and inventory
-              management system for a printing business, built with Expo,
-              TypeScript, and Firebase.
+              My latest project is Kurasi, an Android app that turns personal
+              collections into collectible cards, built with Java and SQLite.
+              Before that, I built RocketPrintz, a production and inventory
+              management system for a printing business, with Expo, TypeScript,
+              and Firebase.
             </p>
             <div class="ab-meta">
               <div>
@@ -392,6 +427,7 @@
           </button>
         </div>
         <div class="bg" id="grid"></div>
+        <div class="gha" id="gha" hidden></div>
       </section>
 
       <div class="div" aria-hidden="true">
@@ -423,7 +459,7 @@
             ><button class="btn r" id="copy">COPY EMAIL</button
             ><a
               class="btn"
-              href="https://github.com/Kakaaaaaaa1"
+              href="https://github.com/geronimoeee"
               target="_blank"
               rel="noopener"
               >GITHUB ↗</a
@@ -468,6 +504,9 @@
     <div id="toast" role="status" aria-live="polite"></div>
     <script src="assets/js/data.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/github.js"></script>
+    <script src="assets/js/palette.js"></script>
+    <script src="assets/js/pwa.js"></script>
     <!--
     Swarm Rebuild engine (assets/js/swarm.js): github.com/DhvanilPatel/swarm-cursors,
     a tribute to Swarm by Joel Califa. Upstream publishes no license; the original

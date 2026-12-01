@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script>
       try {
         var t = localStorage.getItem("fx-theme");
@@ -24,6 +31,14 @@
     />
     <meta name="theme-color" content="#111112" />
     <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/projects/rocketprintz.html"
+    />
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/projects/rocketprintz.html"
+    />
     <meta property="og:title" content="RocketPrintz – Kaka Anditya Pambayung" />
     <meta
       property="og:description"
@@ -53,6 +68,9 @@
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
     <link rel="stylesheet" href="../assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="../assets/css/features.css" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png" />
     <style>
       /* "Technologies Used" tiles */
       .tk {
@@ -107,10 +125,10 @@
           ><i>KA</i>Kaka Anditya Pambayung</a
         >
         <div class="nl">
-          <a href="../index.html#about">About</a>
-          <a href="../index.html#skills">Skills</a>
-          <a href="../index.html#projects">Projects</a>
-          <a href="../index.html#certs">Certifications</a>
+          <a href="../index.html#about" data-id="Tentang">About</a>
+          <a href="../index.html#skills" data-id="Keahlian">Skills</a>
+          <a href="../index.html#projects" data-id="Proyek">Projects</a>
+          <a href="../index.html#certs" data-id="Sertifikasi">Certifications</a>
         </div>
         <div class="dr">
           <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -119,7 +137,9 @@
             </button>
             <button type="button" class="lang-btn" data-lang="id">ID</button>
           </div>
-          <a class="cta" href="../index.html#contact">CONTACT →</a>
+          <a class="cta" href="../index.html#contact" data-id="KONTAK →"
+            >CONTACT →</a
+          >
         </div>
       </nav>
     </header>
@@ -147,7 +167,11 @@
 
         <div class="gal gc">
           <div class="gs">
-            <img id="gim" alt="RocketPrintz preview" /><span
+            <img
+              id="gim"
+              alt="RocketPrintz preview"
+              src="../assets/img/projects/rocketprintz/rocketprintz1.png"
+            /><span
               class="gn"
               id="gnn"
             ></span
@@ -384,7 +408,7 @@
                   ><br />
                   <a
                     class="lk"
-                    href="https://github.com/Kakaaaaaaa1/rocketprintz"
+                    href="https://github.com/geronimoeee/rocketprintz"
                     target="_blank"
                     rel="noopener"
                     >GitHub</a
@@ -412,7 +436,10 @@
         </a>
       </section>
     </main>
+    <script src="../assets/js/data.js"></script>
     <script src="../assets/js/lando-fx.js"></script>
     <script src="../assets/js/detail.js"></script>
+    <script src="../assets/js/palette.js"></script>
+    <script src="../assets/js/pwa.js"></script>
   </body>
 </html>

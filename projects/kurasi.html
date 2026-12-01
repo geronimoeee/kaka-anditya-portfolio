@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script>
       try {
         var t = localStorage.getItem("fx-theme");
@@ -24,6 +31,14 @@
     />
     <meta name="theme-color" content="#111112" />
     <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://my-porto-kk.vercel.app/projects/kurasi.html"
+    />
+    <link
+      rel="canonical"
+      href="https://my-porto-kk.vercel.app/projects/kurasi.html"
+    />
     <meta property="og:title" content="Kurasi – Kaka Anditya Pambayung" />
     <meta
       property="og:description"
@@ -53,6 +68,9 @@
     />
     <link rel="stylesheet" href="../assets/css/style.css" />
     <link rel="stylesheet" href="../assets/css/lando-fx.css" />
+    <link rel="stylesheet" href="../assets/css/features.css" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../assets/img/icon-192.png" />
     <style>
       /* "Technologies Used" tiles */
       .tk {
@@ -107,10 +125,10 @@
           ><i>KA</i>Kaka Anditya Pambayung</a
         >
         <div class="nl">
-          <a href="../index.html#about">About</a>
-          <a href="../index.html#skills">Skills</a>
-          <a href="../index.html#projects">Projects</a>
-          <a href="../index.html#certs">Certifications</a>
+          <a href="../index.html#about" data-id="Tentang">About</a>
+          <a href="../index.html#skills" data-id="Keahlian">Skills</a>
+          <a href="../index.html#projects" data-id="Proyek">Projects</a>
+          <a href="../index.html#certs" data-id="Sertifikasi">Certifications</a>
         </div>
         <div class="dr">
           <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -119,7 +137,9 @@
             </button>
             <button type="button" class="lang-btn" data-lang="id">ID</button>
           </div>
-          <a class="cta" href="../index.html#contact">CONTACT →</a>
+          <a class="cta" href="../index.html#contact" data-id="KONTAK →"
+            >CONTACT →</a
+          >
         </div>
       </nav>
     </header>
@@ -144,8 +164,12 @@
         </div>
 
         <div class="gal gc">
-          <div class="gs">
-            <img id="gim" alt="Kurasi preview" /><span
+          <div class="gs tall">
+            <img
+              id="gim"
+              alt="Kurasi preview"
+              src="../assets/img/projects/kurasi/kurasi1.webp"
+            /><span
               class="gn"
               id="gnn"
             ></span
@@ -157,42 +181,56 @@
               <img
                 alt=""
                 data-label="Kurasi – Binder"
-                src="../assets/img/projects/kurasi/kurasi1.png"
+                src="../assets/img/projects/kurasi/kurasi1.webp"
               />
             </button>
             <button aria-label="Image 2">
               <img
                 alt=""
                 data-label="Kurasi – Collectible card"
-                src="../assets/img/projects/kurasi/kurasi2.png"
+                src="../assets/img/projects/kurasi/kurasi2.webp"
               />
             </button>
             <button aria-label="Image 3">
               <img
                 alt=""
-                data-label="Kurasi – Item form"
-                src="../assets/img/projects/kurasi/kurasi3.png"
+                data-label="Kurasi – QR label"
+                src="../assets/img/projects/kurasi/kurasi3.webp"
               />
             </button>
             <button aria-label="Image 4">
               <img
                 alt=""
-                data-label="Kurasi – QR label"
-                src="../assets/img/projects/kurasi/kurasi4.png"
+                data-label="Kurasi – Lending an item"
+                src="../assets/img/projects/kurasi/kurasi4.webp"
               />
             </button>
             <button aria-label="Image 5">
               <img
                 alt=""
                 data-label="Kurasi – Statistics"
-                src="../assets/img/projects/kurasi/kurasi5.png"
+                src="../assets/img/projects/kurasi/kurasi5.webp"
               />
             </button>
             <button aria-label="Image 6">
               <img
                 alt=""
+                data-label="Kurasi – Analytics"
+                src="../assets/img/projects/kurasi/kurasi6.webp"
+              />
+            </button>
+            <button aria-label="Image 7">
+              <img
+                alt=""
                 data-label="Kurasi – Wishlist"
-                src="../assets/img/projects/kurasi/kurasi6.png"
+                src="../assets/img/projects/kurasi/kurasi7.webp"
+              />
+            </button>
+            <button aria-label="Image 8">
+              <img
+                alt=""
+                data-label="Kurasi – Showcase"
+                src="../assets/img/projects/kurasi/kurasi8.webp"
               />
             </button>
           </div>
@@ -204,13 +242,15 @@
               <span class="mono">01 // OVERVIEW</span>
               <h3 data-id="Konteks Project">Project Context</h3>
               <p
-                data-id="Kurasi dibuat sebagai proyek akhir mata kuliah Mobile Programming. Aplikasi ini membantu kolektor mencatat apa saja yang mereka punya, dari sneakers, buku, tanaman, vinyl, sampai kamera analog. Selain template bawaan, pengguna bisa membuat koleksi sendiri dan menentukan detail apa yang dicatat untuk tiap barang."
+                data-id="Kurasi dibuat sebagai proyek akhir mata kuliah Mobile Programming. Aplikasi ini membantu kolektor mencatat apa saja yang mereka punya. Tersedia sembilan template, dari sneakers, buku, tanaman, vinyl, dan kamera sampai action figure, jam tangan, kartu koleksi, dan parfum. Pengguna juga bisa membuat koleksi sendiri dan menentukan detail apa yang dicatat untuk tiap barang. Tangkapan layar diambil dari emulator dengan data contoh."
               >
                 Kurasi was built as the final project for a Mobile Programming
-                course. It helps collectors keep track of what they own, from
-                sneakers, books, plants, and vinyl records to analog cameras.
-                Besides the built-in templates, users can create their own
-                collections and decide which details are recorded for each item.
+                course. It helps collectors keep track of what they own. Nine
+                templates are included, from sneakers, books, plants, vinyl
+                records, and cameras to action figures, watches, trading cards,
+                and perfume. Users can also create their own collections and
+                decide which details are recorded for each item. The screenshots
+                come from an emulator with sample data.
               </p>
             </section>
 
@@ -220,21 +260,22 @@
                 Architecture &amp; Implementation
               </h3>
               <p
-                data-id="Aplikasi dibuat native untuk Android dengan Java dan XML, mendukung Android 7.0 ke atas. Data disimpan di perangkat memakai SQLite, termasuk migrasi skema supaya data lama tetap aman saat aplikasi diperbarui. Kartu koleksi, kartu statistik, dan dock navigasi digambar sendiri dengan Canvas."
+                data-id="Aplikasi dibuat native untuk Android dengan Java 17 dan XML, mendukung Android 7.0 ke atas. Data disimpan di perangkat dalam 10 tabel SQLite yang berelasi, dengan migrasi skema supaya data lama tetap aman saat aplikasi diperbarui. Kartu koleksi, grafik analitik, dan dock navigasi digambar sendiri dengan Canvas, tanpa pustaka grafik."
               >
-                The app is native Android written in Java and XML, supporting
-                Android 7.0 and above. Data is stored on the device with SQLite,
-                including schema migrations so existing data survives updates.
-                The collectible cards, the statistics share image, and the
-                navigation dock are custom drawn with Canvas.
+                The app is native Android written in Java 17 and XML, supporting
+                Android 7.0 and above. Data lives on the device in 10 related
+                SQLite tables, with schema migrations so existing data survives
+                updates. The collectible cards, analytics charts, and navigation
+                dock are custom drawn with Canvas, without a chart library.
               </p>
               <p
-                data-id="Skor kelangkaan dihitung dari nilai barang, kondisi, dan usia kepemilikan, lalu dipetakan ke tingkat Common, Rare, Epic, atau Legendary. Pengguna juga bisa menentukan tingkatnya sendiri. Rumus ini diuji dengan unit test."
+                data-id="Skor kelangkaan 0 sampai 100 dihitung dari nilai barang (60%), kondisi (30%), dan lama dimiliki (10%), lalu dipetakan ke tingkat Common, Rare (50+), Epic (70+), atau Legendary (85+). Pengguna juga bisa menentukan tingkatnya sendiri. Aturan seperti ini diuji dengan unit test."
               >
-                A rarity score is calculated from the item's value, condition,
-                and ownership age, then mapped to a Common, Rare, Epic, or
-                Legendary tier. Users can also set the tier themselves. The
-                formula is covered by unit tests.
+                A rarity score from 0 to 100 is calculated from the item's value
+                (60%), condition (30%), and ownership age (10%), then mapped to a
+                Common, Rare (50+), Epic (70+), or Legendary (85+) tier. Users
+                can also set the tier themselves. Rules like this are covered by
+                unit tests.
               </p>
               <p
                 data-id="Aplikasi bekerja tanpa server. Internet hanya dipakai untuk mengecek pembaruan: aplikasi membaca GitHub Releases, mengunduh APK terbaru, lalu menyerahkannya ke pemasang Android."
@@ -291,9 +332,25 @@
                 <div>
                   <i>✓</i
                   ><span
-                    data-id="Kunci PIN atau biometrik, mode gelap, cadangan ZIP beserta foto, dan ekspor CSV"
+                    data-id="Kunci PIN atau biometrik, mode gelap, cadangan ZIP beserta foto, serta ekspor CSV dan PDF"
                     >PIN or biometric lock, dark mode, ZIP backups with photos,
-                    and CSV export</span
+                    plus CSV and PDF export</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Analitik nilai koleksi dibanding modal, barang yang naik dan turun, serta komposisi per koleksi"
+                    >Analytics for collection value against cost, gainers and
+                    losers, and makeup by collection</span
+                  >
+                </div>
+                <div>
+                  <i>✓</i
+                  ><span
+                    data-id="Pajang koleksi layar penuh dan kartu yang bisa dibagikan sebagai gambar"
+                    >Full screen showcase and cards that can be shared as
+                    images</span
                   >
                 </div>
               </div>
@@ -379,7 +436,7 @@
                 <dd>
                   <a
                     class="lk"
-                    href="https://github.com/Kakaaaaaaa1/kurasi/releases/latest"
+                    href="https://github.com/geronimoeee/kurasi/releases/latest"
                     target="_blank"
                     rel="noopener"
                     data-id="Unduh APK"
@@ -387,7 +444,7 @@
                   ><br />
                   <a
                     class="lk"
-                    href="https://github.com/Kakaaaaaaa1/kurasi"
+                    href="https://github.com/geronimoeee/kurasi"
                     target="_blank"
                     rel="noopener"
                     >GitHub</a
@@ -414,7 +471,10 @@
         </a>
       </section>
     </main>
+    <script src="../assets/js/data.js"></script>
     <script src="../assets/js/lando-fx.js"></script>
     <script src="../assets/js/detail.js"></script>
+    <script src="../assets/js/palette.js"></script>
+    <script src="../assets/js/pwa.js"></script>
   </body>
 </html>

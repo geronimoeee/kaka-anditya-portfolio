@@ -420,10 +420,13 @@
       suffix = m[2];
     if (reduce) return;
     var t0 = performance.now(),
-      dur = 1600;
+      dur = 1600,
+      last = b.textContent;
     (function step(now) {
+      // stop if someone else rewrote the number meanwhile (EN/ID switch)
+      if (b.textContent !== last) return;
       var p = Math.min((now - t0) / dur, 1);
-      b.textContent = Math.round(n * EASE_OUT_EXPO(p)) + suffix;
+      b.textContent = last = Math.round(n * EASE_OUT_EXPO(p)) + suffix;
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   }
@@ -752,6 +755,17 @@
         e.altKey
       )
         return;
+      // project cards: where the browser can morph the cover into the detail page, let it
+      // do that instead of the oval wipe (see features.css and the inline <style> in <head>)
+      var tile = e.target.closest && e.target.closest(".bc");
+      if (tile && !reduce && "PageRevealEvent" in window) {
+        $$(".bc img").forEach(function (im) {
+          im.style.viewTransitionName = "";
+        });
+        var cover = tile.querySelector("img");
+        if (cover) cover.style.viewTransitionName = "project-hero";
+        return; // the link, or app.js for the rest of the card, navigates
+      }
       var a = e.target.closest && e.target.closest("a[href]");
       var href = null;
       if (a) {

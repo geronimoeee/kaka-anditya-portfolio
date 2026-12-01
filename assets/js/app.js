@@ -135,6 +135,10 @@ function applyLang(lang, showNotice) {
     if (navLinks[idx]) navLinks[idx].textContent = txt;
   });
   if ($(".cta")) $(".cta").textContent = L.cta;
+  /* the hover effect caches an aria-label; drop it so it follows the language */
+  [].forEach.call($$(".nl a, .cta, .btn"), function (el) {
+    el.removeAttribute("aria-label");
+  });
 
   /* Hero */
   if ($(".hl .script")) $(".hl .script").textContent = L.script;
@@ -393,11 +397,11 @@ function openM(r) {
   im.alt = "Certificate: " + c.n;
   /* optional per-certificate fields: k:"community" swaps the badge, url adds a credential link */
   var vf = md.querySelector(".vf");
-  if (vf)
-    vf.textContent =
-      c.k === "community" ? "Community certificate" : "✓ Verified";
+  var L = I18N[curLang];
+  if (vf) vf.textContent = c.k === "community" ? L.mdCommunity : L.mdVf;
   var lk = $("#mdl");
   if (lk) {
+    lk.textContent = L.mdLink;
     if (c.url) {
       lk.href = c.url;
       lk.hidden = false;
@@ -432,6 +436,21 @@ md.addEventListener("click", function (e) {
 });
 addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !md.hidden) closeM();
+});
+/* keep Tab inside the certificate dialog while it is open */
+addEventListener("keydown", function (e) {
+  if (e.key !== "Tab" || !md.classList.contains("on")) return;
+  var f = md.querySelectorAll("button, a[href]:not([hidden])"),
+    first = f[0],
+    last = f[f.length - 1],
+    inside = md.contains(document.activeElement);
+  if (e.shiftKey && (!inside || document.activeElement === first)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+    e.preventDefault();
+    first.focus();
+  }
 });
 $("#filters").onclick = function (e) {
   var f = e.target.dataset.f;
@@ -484,6 +503,7 @@ $("#grid").addEventListener("click", function (e) {
     location.href = c.querySelector(".go").getAttribute("href");
 });
 (function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var c = $("#aurora"),
     x = c.getContext("2d"),
     W,
